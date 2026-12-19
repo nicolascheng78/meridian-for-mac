@@ -116,7 +116,7 @@ h2{font-size:clamp(3.15rem,5.05vw,5.3rem);line-height:.99}
   margin-bottom:.93rem;white-space:nowrap;letter-spacing:.01em;
 }
 .apple-bar:before{
-  content:"";position:absolute;inset:0 -14%;z-index:-1;background:linear-gradient(90deg,transparent,#d2ddff24 21%,#e2eaff29 50%,#d2ddff24 79%,transparent);
+  content:"";position:absolute;inset:0 max(-14%,calc((100% - 100vw)/2));z-index:-1;background:linear-gradient(90deg,transparent,#d2ddff24 21%,#e2eaff29 50%,#d2ddff24 79%,transparent);
   border-image:linear-gradient(90deg,transparent,#ffffff2e 27%,#ffffff33 75%,transparent) 1;
   border-width:1px 0;border-style:solid;
 }
@@ -213,10 +213,14 @@ h2{font-size:clamp(3.15rem,5.05vw,5.3rem);line-height:.99}
   min-height:2rem;
 }
 .demo .demo-label{isolation:isolate;position:relative}
-.demo-label:before{content:"";position:absolute;inset:-.5rem -2rem;z-index:-1;background:radial-gradient(ellipse closest-side,#0a133ae0,transparent);pointer-events:none}
+.demo-label:before{content:"";position:absolute;inset:-.37rem 0;z-index:-1;background:radial-gradient(ellipse closest-side,#0a133af0 30%,transparent);pointer-events:none}
 .demo-label .icon{transform:rotate(1deg);filter:drop-shadow(0 2px 8px #0d1431);fill:white;stroke:#fff;stroke-width:1.4}
 .demo-label:hover span{text-decoration:underline;text-underline-offset:.3em}
 .demo.demo-fold .demo-label{position:absolute;top:2.5rem;width:100%}
+@media(min-width:861px){
+  /* Keep the menu-bar icon in place when the popover folds away. */
+  .demo{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 3.02rem}
+}
 
 /* Keep the setup text with the stamps, like a folded guidebook. */
 .paper,.inspection{padding-block:clamp(5rem,9.25vw,10.5rem)}
@@ -295,7 +299,8 @@ summary::-webkit-details-marker{display:none}
 .faq .plain-link{display:inline-block;margin-top:1.15rem;font-size:1.05rem}
 .faq details p{max-width:35em}
 .end{background:#101e3c;position:relative;isolation:isolate;color:#fff;padding-block:4.8rem 2.6rem}
-.end:before{background-size:cover;opacity:.69}
+.end:before{background-size:cover;opacity:.58}
+.end:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,transparent 29%,#09163691 61%,#091633b5)}
 .foot-main,.foot-links{display:flex;align-items:center;justify-content:space-between;gap:1rem}
 .foot-main{padding-bottom:3.8rem;border-bottom:1px solid #ffffff47}
 .foot-main .brand{font-size:clamp(2rem,4vw,4rem);gap:.29em}
@@ -444,6 +449,7 @@ dialog pre{font-family:ui-monospace,monospace;font-size:.86rem;line-height:1.54;
   .folds a{font-size:.98rem}
   .foot-links nav{max-width:18rem;display:grid;grid-template-columns:auto auto;gap:1.35rem 2.3rem}
   .foot-links nav>*{text-align:left}
+  .foot-links nav>:last-child{grid-column:1/-1;text-align:center;justify-self:center}
   dialog{padding:1.75rem 1.32rem}
   dialog h2{font-size:2.19rem}
   .sub-links{font-size:.92rem;gap:.67rem 1rem}
@@ -459,6 +465,15 @@ dialog pre{font-family:ui-monospace,monospace;font-size:.86rem;line-height:1.54;
   .mini-actions a,.mini-actions button{font-size:3.4cqw;gap:.6cqw}
   .report-title small{font-size:.76rem}
   dialog .sub-links{gap:.7rem}
+}
+@media(max-width:420px), (max-height:650px){
+  #release{padding:1.25rem}
+  #release .app-mark{width:52px;height:52px;margin:0 0 .27rem -.25rem}
+  #release h2{font-size:1.9rem;padding-right:0}
+  #release .version{font-size:.86rem;line-height:1.38}
+  #release p{font-size:.945rem;line-height:1.43;margin-top:.86rem}
+  #release .solid{margin-top:1.24rem;min-height:3rem;font-size:.98rem}
+  #release .sub-links{gap:.67rem .84rem;margin-top:.97rem;font-size:.865rem}
 }
 @media(prefers-reduced-motion:reduce){
   :root{scroll-behavior:auto}
@@ -578,7 +593,6 @@ dialog pre{font-family:ui-monospace,monospace;font-size:.86rem;line-height:1.54;
 @keyframes veil{from{opacity:0}}
 @media(max-width:860px){
   .twinkle,.meteor{display:none}
-  .demo-label:before{inset:-.33rem -.5rem}
   .scenery{gap:.64rem;top:calc(var(--view) - 4.68rem)}
   #motion{width:1.91rem;height:1.91rem}
 }

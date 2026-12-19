@@ -196,7 +196,9 @@ details,table,.with-shot,.note,.recipe{break-inside:avoid}
  p,li,article p,.lead{font-size:1rem}
  button{min-height:38px}
  nav strong{font-size:12px}
- select{appearance:none;background-image:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="14" height="10" viewBox="0 0 14 10"%3E%3Cpath d="M1 2l6 6 6-6" fill="none" stroke="%2349697d" stroke-width="2"/%3E%3C/svg%3E');background-repeat:no-repeat;background-position:right 11px center;padding-right:34px!important}
+ .calc select{appearance:auto;padding-inline-end:8px}
+ @media(max-width:740px){.search kbd{display:none}.search{padding:0 8px;gap:5px}.search input,.calc select{font-size:16px}.calc select{padding-left:7px}}
+ @media(max-width:359px){.search input::placeholder{font-size:14px}.search{padding:0 6px}.search svg{width:14px}.calc select{font-size:15px}}
  @media(max-width:740px){.identity span{display:block;font-size:12px}nav a{font-size:14px}.search{flex:1;min-width:0}#offline{font-size:13px;display:block}}
  @media(max-width:440px){#offline{max-width:5em} .toolbar{gap:4px} .toolbar button{width:30px} .identity img{width:30px;height:30px} .identity b{font-size:15px}}
  </style>
@@ -233,9 +235,12 @@ details,table,.with-shot,.note,.recipe{break-inside:avoid}
     <div><div class="kicker">Meridian for Mac</div><h1>Your first<br>connection</h1><p>One Mac. One rented server.<br>Start with one country.</p></div>
   </div>
   <p class="lead">Meridian connects your Mac to a small computer you rent in another location. That computer is called a <b>VPS</b>. Websites usually see the server’s public address while you’re connected.</p>
+  <div class="note"><b>Before you rent a server</b>
+    <p>This preview hasn’t been tested on a Mac. Apple hasn’t notarized it, and there’s no kill switch. Read the <a href="downloads/TESTING.txt">test record</a> and run <a href="#maccheck">Check this Mac</a> first.</p>
+  </div>
   <div class="two">
-    <a class="route" href="#buy"><b>I need a server <em></em></b><span>Pick a plan in Singapore, Indonesia or another region.</span></a>
-    <a class="route" href="#setup"><b>I have a server <em></em></b><span>Find your login details and let Meridian set it up.</span></a>
+    <a class="route" href="#buy"><b>I need a server</b><span>Pick a plan in Singapore, Indonesia or another region.</span></a>
+    <a class="route" href="#setup"><b>I have a server</b><span>Find your login details and let Meridian set it up.</span></a>
   </div>
   <article>
     <h2>What you’ll need</h2>
@@ -254,6 +259,7 @@ details,table,.with-shot,.note,.recipe{break-inside:avoid}
 <section class="topic" id="buy" hidden>
   <div class="kicker">Buying guide</div><h1>Choose a VPS</h1>
   <p class="lead">Choose a basic Linux virtual machine with its own public IPv4 address. For one person, a small shared-CPU plan is usually enough.</p>
+  <p class="preflight">Mac testing is still pending. Before paying, <a href="#maccheck">check your Mac</a> and read the <a href="downloads/TESTING.txt">test record</a>.</p>
   <div class="recipe"><span>Good starting plan</span><h2>Ubuntu 24.04 LTS</h2>
    <div class="specs"><div><b>1</b> vCPU</div><div><b>1 GB</b> RAM</div><div><b>20 GB</b> SSD</div><div><b>1 TB</b> transfer / mo</div></div>
    <p>Public IPv4 · Standard Linux VM · TUN support · SSH access</p>
