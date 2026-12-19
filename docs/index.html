@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101d40">
+  <meta name="description" content="A personal VPN for your Mac’s menu bar. Try Meridian with two example servers, download the app and learn how to set up a server of your own.">
+  <meta name="referrer" content="no-referrer">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Meridian — A VPN of your own">
+  <meta property="og:description" content="Run your VPN on a server you rent. Switch countries from the Mac menu bar.">
+  <meta property="og:image" content="https://nicolascheng78.github.io/meridian-for-mac/assets/postcard.jpg">
+  <meta property="og:image:alt" content="Meridian above Marina Bay at sunset, with the Mac menu bar open">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://nicolascheng78.github.io/meridian-for-mac/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; connect-src 'none'; form-action 'none'">
+  <title>Meridian — Personal VPN for Mac</title>
+  <link rel="icon" href="assets/mark.png">
+  <link rel="apple-touch-icon" href="assets/mark.png">
+  <link rel="preload" href="assets/news.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/dm.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="meridian.css">
+  <script src="meridian.js" defer></script>
+</head>
+<body>
+  <a href="#how" class="skip">Skip to how it works</a>
+  <svg class="library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+   <defs>
+    <symbol id="meridian" viewBox="0 0 36 36">
+      <g fill="none" stroke="currentColor" stroke-width="2.22" stroke-linecap="round" transform="rotate(29 17 18.5)">
+        <circle cx="17" cy="18.5" r="14.6"/><ellipse cx="17" cy="18.5" rx="6.75" ry="14.6"/><path d="M2.55 18Q17 24.3 31.45 18"/>
+      </g>
+      <path fill="currentColor" d="M29 0c.68 5.2 1.65 6.3 6.9 7-5.25.7-6.22 1.8-6.9 7-.71-5.2-1.7-6.3-6.9-7C27.3 6.3 28.29 5.2 29 0"/>
+    </symbol>
+    <symbol id="apple" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" d="M17.1 1.13c.07 1.29-.49 2.65-1.31 3.6-.87 1.04-2.25 1.86-3.63 1.76-.17-1.31.51-2.71 1.28-3.57.86-.98 2.37-1.74 3.66-1.79Zm3.97 7.49a4.99 4.99 0 0 0-2.41 4.2c.02 3.05 2.67 4.1 2.75 4.14-.03.08-.43 1.48-1.42 2.94-.87 1.27-1.78 2.52-3.23 2.55-1.41.03-1.88-.83-3.52-.83-1.63 0-2.15.8-3.49.85-1.42.05-2.49-1.39-3.37-2.66-1.82-2.65-3.22-7.47-1.35-10.72.93-1.61 2.6-2.63 4.41-2.66 1.37-.02 2.68.92 3.52.92.84 0 2.41-1.13 4.07-.96.69.03 2.63.28 4.04 2.23Z"/>
+    </symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v1.5"/></symbol>
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9.4a3 3 0 0 1 6 0c0 2.4-3 2.2-3 4.2M12 17v.1"/></symbol>
+    <symbol id="gear" viewBox="0 0 24 24"><path d="M9.4 3.8 10 2h4l.6 1.8L17 5.2l2.1-.4 2 3.5-1.4 1.8v3.8l1.4 1.8-2 3.5-2.1-.4-2.4 1.4L14 22h-4l-.6-1.8L7 18.8l-2.1.4-2-3.5 1.4-1.8v-3.8L2.9 8.3l2-3.5 2.1.4Z"/><circle cx="12" cy="12" r="3.3"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M12 22S4 14.7 4 10a8 8 0 1 1 16 0c0 4.7-8 12-8 12Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+    <symbol id="switch-glyph" viewBox="0 0 24 24"><path d="M12 2v10M6.4 5a9 9 0 1 0 11.2 0"/></symbol>
+    <symbol id="in" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M12 21V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2.5"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2c2 1.7 6 3 8 3v7c0 5-5.7 8.7-8 10-2.3-1.3-8-5-8-10V5c2 0 6-1.3 8-3z"/><path d="m8.5 11.6 2.5 2.5 4.6-5"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M10 4Q11.7 12.1 18 13Q11.7 14.6 10 22 8.3 14.6 2 13Q8.3 11.6 10 4ZM18 2Q18.7 5.2 22 6Q18.7 6.8 18 10 17.3 6.8 14 6Q17.3 5.2 18 2Z"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 4.8 4.8L19.5 7"/></symbol>
+    <symbol id="cursor" viewBox="0 0 24 24"><path d="m4 2 15 11-7 .8-3.7 6.1L4 2Z"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+    <symbol id="battery" viewBox="0 0 30 20"><rect x="1" y="4" width="24" height="12" rx="3.3" stroke-opacity=".7" stroke-width="1.3"/><path fill="currentColor" stroke="none" d="M27 7.2q3 2.8 0 5.6Z"/><rect x="3" y="6" width="18" height="8" fill="currentColor" rx="1.5" stroke="none"/></symbol>
+    <symbol id="wifi" viewBox="0 0 24 24"><path d="M2 8a16 16 0 0 1 20 0M5.4 11.5a10.7 10.7 0 0 1 13.2 0M9 15a5.4 5.4 0 0 1 6 0" stroke-width="2.32"/><circle cx="12" cy="18.3" r="1.45" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="sliders" viewBox="0 0 24 24"><rect x="3" y="3.8" width="18" height="6.5" rx="3.25"/><rect x="3" y="13.7" width="18" height="6.5" rx="3.25" fill="currentColor"/><circle cx="7" cy="7" r="1.5" fill="currentColor" stroke="none"/><circle cx="16.8" cy="17" r="2.1" fill="#364675" stroke="none"/></symbol>
+   </defs>
+  </svg>
+  <noscript><p class="plain-notice">The Mac preview is untested on macOS and has no Apple notarization or kill switch. <a href="downloads/TESTING.txt">Read the test record</a> before downloading. The demo and interactive guide require JavaScript.</p></noscript>
+  <main>
+    <section class="hero" id="home" data-place="SG" aria-label="Meridian for Mac">
+      <div class="vista" aria-hidden="true">
+        <div class="artboard">
+          <picture class="panorama day"><source media="(max-width: 740px)" srcset="assets/bay-s.webp"><img alt="" src="assets/bay.webp" fetchpriority="high" width="2560" height="1440"></picture>
+          <picture class="panorama island"><source media="(max-width: 740px)" srcset="assets/bali-s.webp"><img alt="" src="assets/bali.webp" fetchpriority="low" width="2560" height="1440"></picture>
+          <!-- Begin moving illustration -->
+          <svg class="moving" viewBox="0 0 1920 1080" preserveAspectRatio="none" focusable="false">
+            <defs>
+              <radialGradient id="haze"><stop stop-color="#fff5c3" stop-opacity=".75"/><stop offset="1" stop-color="#ffe3d9" stop-opacity="0"/></radialGradient>
+              <linearGradient id="tail"><stop stop-color="#fff7d6" stop-opacity=".86"/><stop offset="1" stop-color="#d2dfef" stop-opacity="0"/></linearGradient>
+              <clipPath id="canopy"><path d="M1050 733H1180V779L1151 782Q1111 786 1146 793L1163 805V854H1050Z"/></clipPath>
+              <g id="capsule"><path stroke="#613966" stroke-width=".96" opacity=".87" d="M0-3V-56"/>
+                <rect x="-3.5" y="-59" rx="1" width="7" height="3.7" fill="#4d315e"/>
+                <circle cy="-57" r="1.2" fill="#fff6ca"/></g>
+              <path id="wings" d="M0 1Q-5-5-11-3Q-6-4 0-1Q4-6 11-5Q5-4 0 1Z" fill="#362743"/>
+            </defs>
+            <g transform="translate(75 315)"><g transform="scale(0.75)"><g class="anim twinkle t0"><circle r="15" fill="url(#haze)"/><path fill="#fff5de" d="M0-6Q.4-.4 4 0Q.45.6 0 6Q-.5.6-4 0Q-.5-.6 0-6"/></g></g></g><g transform="translate(740 130)"><g transform="scale(0.74)"><g class="anim twinkle t1"><circle r="15" fill="url(#haze)"/><path fill="#fff5de" d="M0-6Q.4-.4 4 0Q.45.6 0 6Q-.5.6-4 0Q-.5-.6 0-6"/></g></g></g><g transform="translate(1012 236)"><g transform="scale(1)"><g class="anim twinkle t2"><circle r="15" fill="url(#haze)"/><path fill="#fff5de" d="M0-6Q.4-.4 4 0Q.45.6 0 6Q-.5.6-4 0Q-.5-.6 0-6"/></g></g></g><g transform="translate(1072 552)"><g transform="scale(0.51)"><g class="anim twinkle t3"><circle r="15" fill="url(#haze)"/><path fill="#fff5de" d="M0-6Q.4-.4 4 0Q.45.6 0 6Q-.5.6-4 0Q-.5-.6 0-6"/></g></g></g><g transform="translate(438 89)"><g transform="scale(0.46)"><g class="anim twinkle t0"><circle r="15" fill="url(#haze)"/><path fill="#fff5de" d="M0-6Q.4-.4 4 0Q.45.6 0 6Q-.5.6-4 0Q-.5-.6 0-6"/></g></g></g><g transform="translate(110 643)"><g transform="scale(0.62)"><g class="anim twinkle t1"><circle r="15" fill="url(#haze)"/><path fill="#fff5de" d="M0-6Q.4-.4 4 0Q.45.6 0 6Q-.5.6-4 0Q-.5-.6 0-6"/></g></g></g><g transform="translate(823 457)"><g transform="scale(0.65)"><g class="anim twinkle t2"><circle r="15" fill="url(#haze)"/><path fill="#fff5de" d="M0-6Q.4-.4 4 0Q.45.6 0 6Q-.5.6-4 0Q-.5-.6 0-6"/></g></g></g><g transform="translate(1873 621)"><g transform="scale(0.9)"><g class="anim twinkle t3"><circle r="15" fill="url(#haze)"/><path fill="#fff5de" d="M0-6Q.4-.4 4 0Q.45.6 0 6Q-.5.6-4 0Q-.5-.6 0-6"/></g></g></g><g transform="translate(1628 118)"><g transform="scale(0.7)"><g class="anim twinkle t0"><circle r="15" fill="url(#haze)"/><path fill="#fff5de" d="M0-6Q.4-.4 4 0Q.45.6 0 6Q-.5.6-4 0Q-.5-.6 0-6"/></g></g></g><g transform="translate(1782 348)"><g transform="scale(0.61)"><g class="anim twinkle t1"><circle r="15" fill="url(#haze)"/><path fill="#fff5de" d="M0-6Q.4-.4 4 0Q.45.6 0 6Q-.5.6-4 0Q-.5-.6 0-6"/></g></g></g><g transform="translate(964 388)"><g transform="scale(0.44)"><g class="anim twinkle t2"><circle r="15" fill="url(#haze)"/><path fill="#fff5de" d="M0-6Q.4-.4 4 0Q.45.6 0 6Q-.5.6-4 0Q-.5-.6 0-6"/></g></g></g><g transform="translate(53 80)"><g transform="scale(0.63)"><g class="anim twinkle t3"><circle r="15" fill="url(#haze)"/><path fill="#fff5de" d="M0-6Q.4-.4 4 0Q.45.6 0 6Q-.5.6-4 0Q-.5-.6 0-6"/></g></g></g>
+            <g transform="translate(1232 153)"><g transform="rotate(-29) scale(1)">
+    <g class="anim meteor m1">
+      <path d="M195 0 0 1.2 0-1.2Z" fill="url(#tail)"/>
+      <circle r="11" fill="url(#haze)"/>
+      <circle r="1.6" fill="#fff7db"/>
+    </g>
+  </g></g>
+            <g transform="translate(388 85)"><g transform="rotate(-31) scale(0.66)">
+    <g class="anim meteor m2">
+      <path d="M195 0 0 1.2 0-1.2Z" fill="url(#tail)"/>
+      <circle r="11" fill="url(#haze)"/>
+      <circle r="1.6" fill="#fff7db"/>
+    </g>
+  </g></g>
+            <g transform="translate(1903 203)"><g transform="rotate(-23) scale(0.85)">
+    <g class="anim meteor m3">
+      <path d="M195 0 0 1.2 0-1.2Z" fill="url(#tail)"/>
+      <circle r="11" fill="url(#haze)"/>
+      <circle r="1.6" fill="#fff7db"/>
+    </g>
+  </g></g>
+            <g class="city" clip-path="url(#canopy)">
+    <g transform="translate(1114 801)">
+      <g class="anim wheel"><use href="#capsule" transform="rotate(0)"/><use href="#capsule" transform="rotate(11.25)"/><use href="#capsule" transform="rotate(22.5)"/><use href="#capsule" transform="rotate(33.75)"/><use href="#capsule" transform="rotate(45)"/><use href="#capsule" transform="rotate(56.25)"/><use href="#capsule" transform="rotate(67.5)"/><use href="#capsule" transform="rotate(78.75)"/><use href="#capsule" transform="rotate(90)"/><use href="#capsule" transform="rotate(101.25)"/><use href="#capsule" transform="rotate(112.5)"/><use href="#capsule" transform="rotate(123.75)"/><use href="#capsule" transform="rotate(135)"/><use href="#capsule" transform="rotate(146.25)"/><use href="#capsule" transform="rotate(157.5)"/><use href="#capsule" transform="rotate(168.75)"/><use href="#capsule" transform="rotate(180)"/><use href="#capsule" transform="rotate(191.25)"/><use href="#capsule" transform="rotate(202.5)"/><use href="#capsule" transform="rotate(213.75)"/><use href="#capsule" transform="rotate(225)"/><use href="#capsule" transform="rotate(236.25)"/><use href="#capsule" transform="rotate(247.5)"/><use href="#capsule" transform="rotate(258.75)"/><use href="#capsule" transform="rotate(270)"/><use href="#capsule" transform="rotate(281.25)"/><use href="#capsule" transform="rotate(292.5)"/><use href="#capsule" transform="rotate(303.75)"/><use href="#capsule" transform="rotate(315)"/><use href="#capsule" transform="rotate(326.25)"/><use href="#capsule" transform="rotate(337.5)"/><use href="#capsule" transform="rotate(348.75)"/></g>
+      <circle r="4.3" fill="#523257"/><circle r="1.8" fill="#ffefbe"/>
+    </g>
+  </g>
+            <g class="mountain"><g class="anim flock"><g transform="translate(0 0)"><g transform="scale(1)"><use href="#wings" class="anim beat t0"/></g></g><g transform="translate(-23 -7)"><g transform="scale(0.75)"><use href="#wings" class="anim beat t1"/></g></g><g transform="translate(-40 -18)"><g transform="scale(0.86)"><use href="#wings" class="anim beat t2"/></g></g><g transform="translate(-23 11)"><g transform="scale(0.71)"><use href="#wings" class="anim beat t3"/></g></g><g transform="translate(-51 18)"><g transform="scale(0.86)"><use href="#wings" class="anim beat t0"/></g></g><g transform="translate(-75 21)"><g transform="scale(0.69)"><use href="#wings" class="anim beat t1"/></g></g></g></g>
+            <g class="light-path" fill="none" stroke-linecap="round"><path class="anim reflection wave-0" stroke="#fff8c2" stroke-width="2" d="M980.7 897.4h11.2M983.3 937.7h6.0M1009.3 898.8h13.8M1025.6 901.8h6.4M952.3 1016.8h5.9M935.3 981.3h9.4M862.7 1045.4h24.7M1063.9 1045.7h16.4M1051.4 929.1h18.7M979.2 954.0h3.2M942.7 924.8h16.1M895.1 1038.3h7.4M1023.1 957.1h16.4M927.7 976.9h8.7"/><path class="anim reflection wave-1" stroke="#ffcc7e" stroke-width="1.5" d="M942.2 940.4h20.5M965.3 920.7h14.7M984.8 940.2h4.4M943.1 1010.6h27.3M960.3 1012.1h15.5M970.0 1055.6h19.9M995.4 1040.2h24.9M979.0 1015.4h5.6M1039.1 899.0h11.3M1034.2 1000.9h7.5M990.9 935.7h12.3M1058.3 951.7h13.6M971.5 1004.5h12.1M942.2 958.5h22.2"/><path class="anim reflection wave-2" stroke="#fff2ad" stroke-width="1.5" d="M925.3 949.3h20.8M936.4 940.9h8.0M1031.9 926.4h4.4M979.0 969.3h10.5M1023.9 920.7h14.9M1039.2 943.2h6.5M1000.7 907.1h16.2M979.4 913.1h15.3M1091.6 1011.4h17.2M947.3 919.3h6.9M1026.0 1027.5h27.8M974.7 991.9h19.0M1036.3 900.1h5.3M948.0 990.3h11.3"/><path class="anim reflection wave-3" stroke="#ffc2a7" stroke-width="2" d="M1021.4 1046.9h16.1M1019.0 924.5h11.6M1044.1 909.5h5.6M943.9 955.7h12.5M904.5 1046.4h20.8M971.8 912.8h13.5M1041.8 1040.1h10.9M951.2 936.8h12.6M937.8 946.1h14.6M929.3 997.7h17.3M975.8 970.6h7.1M1018.4 1055.1h16.4M946.3 988.1h17.0M993.7 898.0h13.7"/><path class="anim reflection wave-4" stroke="#fff8c2" stroke-width="1.5" d="M963.4 1023.6h18.0M968.1 949.0h6.6M941.5 931.5h17.0M972.4 976.7h14.7M927.8 1038.8h6.3M977.9 900.7h12.4M1032.9 1018.5h12.5M1018.4 952.5h10.9M940.5 1016.7h15.7M956.8 1031.7h23.8M944.5 1008.3h15.1M966.6 1027.5h23.6M929.0 958.1h11.1M994.1 980.3h14.2"/><path class="anim reflection wave-5" stroke="#ffcc7e" stroke-width="1.5" d="M983.5 981.9h10.9M983.4 920.4h4.7M1037.1 1024.5h16.7M999.0 1029.0h23.6M934.0 1020.5h6.9M989.0 994.2h21.6M962.9 1055.5h18.5M1021.8 977.1h14.2M844.6 1044.1h4.4M932.8 967.7h9.5M887.8 1051.8h6.5M1002.3 945.9h15.3M964.3 973.0h8.2M961.3 1042.8h5.0"/><path class="anim reflection wave-6" stroke="#fff2ad" stroke-width="2" d="M1038.9 1014.1h27.2M1000.8 1057.0h7.0M1016.3 1049.3h28.8M1029.2 938.4h12.1M919.5 942.8h16.9M1037.9 948.6h19.8M941.4 1032.0h9.5M961.9 1017.3h4.3M1051.9 999.8h7.1M981.3 903.1h15.3M955.7 1002.3h13.0M1030.9 998.5h6.4M1060.7 1024.6h26.4M937.2 1041.9h28.7"/><path class="anim reflection wave-7" stroke="#ffc2a7" stroke-width="1.5" d="M1113.3 1041.4h20.0M1025.3 922.8h6.6M949.8 1017.8h18.7M1022.6 1003.4h5.2M938.0 908.4h3.4M1066.1 992.1h19.1M941.3 980.1h3.4M996.5 909.0h6.9M1076.1 1006.4h23.3M1010.8 925.3h3.6M1029.3 912.0h15.1M936.8 1041.0h13.0M1017.0 933.5h6.8M975.0 924.3h13.8"/></g>
+            <g class="anim ferry">
+    <g transform="scale(.82)">
+      <g stroke-linecap="round" fill="none">
+        <path stroke="#34203c" opacity=".5" stroke-width="3" d="M-33 1h77"/>
+        <path class="anim wake" stroke="#ffdc9d" stroke-width="1.7" d="M-38 1q19 2 73 0t103 2M-16 4q55 3 116 1m11-1h9"/>
+        <path class="anim wake-far" stroke="#ffc3a3" stroke-width="2" d="M-6 8h28m17 0h39m-96 5h42m-32 4h32m-33 5h13"/>
+      </g>
+      <g class="anim bob">
+        <path fill="#191633" d="M-44-9H45L32 0H-32Z"/>
+        <path fill="#2d203a" d="M-25-10H32V-23H-20Z"/>
+        <path stroke="#15193c" stroke-width="2" d="M-23-23H34M-12-23l-2-10"/>
+        <path stroke="#ffdc9d" stroke-width="1.35" d="M-44-9H45"/>
+        <path stroke="#ffc087" stroke-width="4" stroke-dasharray="5.4 1.5" d="M-20-17H29"/>
+        <circle cx="-14" cy="-33" r="2" fill="#ffe3a2"/>
+        <circle class="anim beacon" cx="-14" cy="-33" r="10" fill="url(#haze)"/>
+        <circle cx="28" cy="-24" r="1.5" fill="#ffded0"/>
+      </g>
+    </g>
+  </g>
+          </svg>
+          <!-- End moving illustration -->
+        </div>
+      </div>
+      <header class="top wrap">
+        <a class="brand" href="#home" aria-label="Meridian home"><svg aria-hidden="true"><use href="#meridian"/></svg>Meridian</a>
+        <button class="nav-toggle minimal" aria-expanded="false" aria-label="Open menu" aria-controls="nav"><svg class="icon"><use href="#menu"/></svg></button>
+        <nav id="nav" aria-label="Main navigation">
+          <a href="#how">How it works</a>
+          <a href="#safety">Safety check</a>
+          <a href="#faq">FAQ</a>
+          <a href="guide.html" class="guide"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Setup guide</a>
+        </nav>
+      </header>
+      <div class="intro wrap">
+        <h1>A VPN of<br>your own.</h1>
+        <p>Run your VPN on a server you rent. Switch countries from your Mac’s menu bar.</p>
+        <div class="get">
+          <a class="cta" href="downloads/Meridian-Mac.zip" data-dialog="release" download><svg class="icon" aria-hidden="true"><use href="#apple"/></svg>Download for Mac</a>
+          <span><span>Preview · macOS 13+</span><i aria-hidden="true">·</i><span>Apple silicon &amp; Intel</span></span>
+        </div>
+      </div>
+      <div class="scenery wrap">
+        <span class="scene-info"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span id="caption">Marina Bay, Singapore</span></span>
+        <button type="button" id="motion" class="minimal" hidden aria-label="Play animations">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+            <path class="play" d="M7 4.8a.8.8 0 0 1 1.2-.7l12 7.2a.8.8 0 0 1 0 1.4l-12 7.2a.8.8 0 0 1-1.2-.7Z"/>
+            <path class="pause" d="M6 4h4v16H6zm8 0h4v16h-4z"/>
+          </svg>
+        </button>
+      </div>
+      <div class="preview-wrap wrap">
+        <div id="demo" class="demo" role="group" aria-label="Interactive demo with example servers">
+          <div class="apple-bar">
+            <div class="mac-icon-set" aria-hidden="true">
+              <svg class="icon power-cell" viewBox="0 0 30 20"><use href="#battery"/></svg><svg class="icon"><use href="#wifi"/></svg>
+            </div>
+            <button class="tray minimal" aria-controls="popover" aria-expanded="true" aria-label="Toggle Meridian demo"><svg aria-hidden="true"><use href="#meridian"/></svg><span id="tray-text">SG</span></button>
+            <div class="mac-icon-set" aria-hidden="true"><svg class="icon"><use href="#sliders"/></svg><span>9:41</span></div>
+          </div>
+          <div class="demo-contents">
+            <div class="slot" id="popover">
+              <div class="mini-app">
+                <div class="destination">
+                  <div class="pop-header">
+                    <div class="brand"><svg aria-hidden="true"><use href="#meridian"/></svg>Meridian</div>
+                    <a href="guide.html" title="Get help" aria-label="Get help"><svg class="icon"><use href="#help"/></svg></a>
+                    <button data-dialog="settings" title="Preview settings" class="minimal" aria-label="Preview settings"><svg class="icon"><use href="#gear"/></svg></button>
+                  </div>
+                  <div class="country">
+                    <div class="live"><i></i><span id="status">Connected</span><span class="demo-id">Demo</span></div>
+                    <b id="country">Singapore</b>
+                  </div>
+                </div>
+                <div class="demo-body">
+                  <button class="connect" id="power"><svg class="icon" aria-hidden="true"><use href="#switch-glyph"/></svg><span>Disconnect</span></button>
+                  <dl class="meters">
+                    <div><dt><svg class="icon" aria-hidden="true"><use href="#in"/></svg>Download</dt><dd id="down">815.3 MB</dd></div>
+                    <div><dt><svg class="icon" aria-hidden="true"><use href="#out"/></svg>Upload</dt><dd id="up">35.2 MB</dd></div>
+                    <div><dt><svg class="icon" aria-hidden="true"><use href="#time"/></svg>Duration</dt><dd id="elapsed">00:50:32</dd></div>
+                  </dl>
+                  <div class="servers-head"><strong>Locations</strong><a href="guide.html#setup" title="Read how to add a server"><svg aria-hidden="true" class="icon"><use href="#plus"/></svg>Add server</a></div>
+                  <div class="places" role="group" aria-label="Demo server">
+                    <button data-server="SG" aria-pressed="true"><i class="flag sg"></i><span>Singapore<small>VPS ····18</small></span><svg class="icon selected" aria-hidden="true"><use href="#tick"/></svg></button>
+                    <button data-server="ID" aria-pressed="false"><i class="flag id"></i><span>Indonesia<small>VPS ····42</small></span><svg class="icon selected" aria-hidden="true"><use href="#tick"/></svg></button>
+                  </div>
+                </div>
+                <div class="mini-actions">
+                  <button class="minimal" id="check-exit" aria-haspopup="dialog" aria-controls="example-exit"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg><span>Check exit</span></button>
+                  <a href="#safety"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg>Safety check</a>
+                  <button class="minimal" data-dialog="deepseek"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg>Ask DeepSeek</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="demo-label minimal" id="try"><svg class="icon" aria-hidden="true"><use href="#cursor"/></svg><span>Interactive demo · Switch locations</span></button>
+          <span class="sr" id="announcer" role="status"></span>
+        </div>
+      </div>
+    </section>
+    <section class="paper" id="how">
+      <div class="article-width setup">
+        <div class="post" role="img" aria-label="Postage stamps showing the Singapore skyline and a lakeside temple in Indonesia">
+          <div class="letter" aria-hidden="true">
+            <div class="stamp stamp-sg">
+              <div class="print">
+                <span>Singapore</span>
+                <span class="edition"><svg><use href="#meridian"/></svg>Meridian</span>
+              </div>
+            </div>
+            <div class="stamp stamp-id">
+              <div class="print">
+                <span>Indonesia</span>
+                <span class="edition"><svg><use href="#meridian"/></svg>Meridian</span>
+              </div>
+            </div>
+            <svg class="postmark" viewBox="0 0 270 124">
+              <g fill="none" stroke="currentColor" stroke-width="2.4">
+                <circle cx="63" cy="62" r="57"/><circle cx="63" cy="62" r="51" stroke-width="1.1"/><circle cx="63" cy="62" r="31.5" stroke-width="1.5"/>
+                <path id="curve" stroke="none" d="M22 62a41 41 0 1 1 82 0a41 41 0 1 1-82 0"/>
+                <path d="M116 35q24 8 47-2t46-1t53-6m-145 21q24 8 47-2t46-1t53-6m-144 21q24 8 47-2t46-1t53-6m-146 21q24 8 47-2t46-1t53-6m-148 21q24 8 47-2t46-1t53-6m-152 21q24 8 47-2t46-1t53-6"/>
+              </g>
+              <text fill="currentColor" font-size="12" font-weight="800" letter-spacing="2.35"><textPath href="#curve" startOffset="2%">MERIDIAN ✶ AIR MAIL ✶ MERIDIAN ✶</textPath></text>
+              <use href="#meridian" x="43" y="43" width="39" height="39"/>
+            </svg>
+          </div>
+        </div>
+        <div class="walkthrough">
+          <h2>How it works</h2>
+          <p>Websites see the address of a server you choose. Meridian encrypts the connection from your Mac to that server.</p>
+          <div class="steps folds">
+            <details open>
+              <summary>Choose a server</summary>
+              <p>Rent a small Linux computer, called a VPS, in the country you want. For one person, start with Ubuntu 24.04 LTS, 1 GB of memory, 20 GB of storage and a public IPv4 address.</p>
+              <p><a href="guide.html#buy">Compare plans</a> <span class="divider"></span> <a href="guide.html#usage">Estimate monthly data</a></p>
+            </details>
+            <details>
+              <summary>Set it up on your Mac</summary>
+              <p>Open Meridian and choose <b>Add your first server</b>. Enter the server address and username. Pick your SSH key or use Terminal for a password. Check the server fingerprint with your provider before you approve the installation.</p>
+              <p><a href="guide.html#setup">Follow the setup walkthrough</a></p>
+            </details>
+            <details>
+              <summary>Connect from the menu bar</summary>
+              <p>Click the globe next to the clock, choose your server and click <b>Connect</b>. Approve the Mac prompt you initiated. Use <b>Check exit</b> to compare the public address and country Cloudflare sees with your server.</p>
+              <p><a href="guide.html#connect">Learn to switch countries</a></p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="inspection" id="safety">
+      <div class="article-width inspection-inner">
+        <div class="inspect-text">
+          <h2>Before you <br>connect</h2>
+          <p>Check your saved configuration on your Mac. For a closer look, let Meridian sign in to your server and run ten read-only checks.</p>
+          <p>With your own API key, you can ask DeepSeek to explain the findings. Preview the report before you send it. Private keys, addresses and raw logs stay out of the report.</p>
+          <a class="plain-link" href="guide.html#safety">What each check covers</a>
+        </div>
+        <div class="sample">
+          <div class="report-title"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg><h3>Safety check</h3><small>Sample report</small></div>
+          <div class="view-tabs" role="tablist" aria-label="Sample safety checks">
+            <button class="minimal" role="tab" aria-selected="true" id="local-tab" aria-controls="local">On this Mac</button>
+            <button class="minimal" role="tab" aria-selected="false" tabindex="-1" id="server-tab" aria-controls="server">On the VPS</button>
+            <button class="minimal" role="tab" aria-selected="false" tabindex="-1" id="advice-tab" aria-controls="advice">DeepSeek</button>
+          </div>
+          <div id="local" class="report" role="tabpanel" aria-labelledby="local-tab">
+            <ul class="results">
+              <li>Client identity and destination<span>Passed</span></li>
+              <li>Certificate lifetime<span>Passed</span></li>
+              <li>Encryption and server identity<span>Passed</span></li>
+              <li>Routing and IPv6 settings<span>Passed</span></li>
+              <li>Local credential storage<span>Passed</span></li>
+            </ul>
+          </div>
+          <div id="server" class="report" role="tabpanel" aria-labelledby="server-tab" hidden>
+            <ul class="results">
+              <li>Password sign-in disabled<span class="flagged">Review</span></li>
+              <li>VPN service and port<span>Passed</span></li>
+              <li>Configuration matches<span>Passed</span></li>
+              <li>Certificate authority matches<span>Passed</span></li>
+              <li>Server key permissions<span>Passed</span></li>
+              <li>Server certificate and expiry<span>Passed</span></li>
+              <li>Firewall and forwarding<span>Passed</span></li>
+              <li>Root password restrictions<span>Passed</span></li>
+              <li>No restart request found<span>Passed</span></li>
+              <li>Cached OpenVPN updates<span>Passed</span></li>
+            </ul>
+          </div>
+          <div id="advice" class="report advice" role="tabpanel" aria-labelledby="advice-tab" tabindex="0" hidden>
+            <p class="advice-intro">Example explanation</p>
+            <p>The server may still allow password sign-in. Try signing in with your SSH key in a second window. Keep the first session open and confirm that you can get back in through your provider’s console before changing anything.</p>
+            <p>All other checks passed. They can’t rule out a compromised server.</p>
+            <button class="minimal plain-link" data-dialog="report">Preview the sample report</button>
+          </div>
+          <p class="report-foot">Illustration only. No device scan or AI request runs here.</p>
+        </div>
+      </div>
+    </section>
+    <section class="paper faq" id="faq">
+      <div class="article-width faq-inner">
+        <div>
+          <h2>Questions</h2>
+          <a class="plain-link" href="guide.html#faq">Open troubleshooting</a>
+        </div>
+        <div class="folds questions">
+          <details>
+            <summary>What does it cost?</summary>
+            <p>Meridian is a free download. You pay the hosting company for the server, even while disconnected. The guide compares plans around US$6–7 per month. Check current prices, data limits and extra fees with the host. DeepSeek is optional and bills API use separately.</p>
+          </details>
+          <details>
+            <summary>Can I use more than one country?</summary>
+            <p>Yes. Rent a server in each location and add them one at a time. You can switch between them from the menu bar. Singapore and Indonesia are examples. Choose the actual country where your server runs.</p>
+          </details>
+          <details>
+            <summary>How much data do I need for video?</summary>
+            <p>A stream at 5 Mbps uses about 2.25 GB an hour. An hour a day is roughly 68 GB a month before other browsing and VPN overhead. Some providers count traffic in both directions. <a href="guide.html#usage">Try the data calculator</a> to estimate your total.</p>
+          </details>
+          <details>
+            <summary>Can I use it in mainland China?</summary>
+            <p>VPN traffic or the SSH connection needed for setup may be blocked. Renting a server abroad does not guarantee access to Claude, YouTube or any particular service. Check local rules and the service’s regional requirements before renting.</p>
+          </details>
+          <details>
+            <summary>Who can see my traffic?</summary>
+            <p>OpenVPN encrypts traffic between your Mac and the VPS. Your hosting provider can observe traffic leaving that server, so keep using HTTPS. Meridian uses Cloudflare DNS while connected. The optional exit check sends Cloudflare a request that reveals the public exit address.</p>
+            <p>DeepSeek receives what you choose to submit and can see the request’s public IP address. You can use the VPN and all fifteen safety checks without it. <a href="guide.html#privacy">Read the privacy guide</a>.</p>
+          </details>
+          <details>
+            <summary>What if the VPN drops?</summary>
+            <p>This build has no kill switch. Traffic can return to your normal network if the connection drops, you switch servers, or you quit the app. Pause sensitive work, reconnect, then use <b>Check exit</b> before continuing.</p>
+          </details>
+          <details>
+            <summary>Which Macs can run it?</summary>
+            <p>The universal build targets macOS 13 Ventura or newer on Apple silicon and Intel. It has an ad hoc signature and no Apple notarization. Native Mac testing is still pending. <a href="downloads/TESTING.txt">Read the test record</a> before you install.</p>
+          </details>
+          <details>
+            <summary>How do I stop paying for the server?</summary>
+            <p>Removing a server from Meridian only removes its saved profile. Cancel the server and any billable extras in your hosting account. Back up anything you need first. <a href="guide.html#remove">See removal and billing steps</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="end">
+    <div class="article-width">
+      <div class="foot-main">
+        <a class="brand" href="#home"><svg aria-hidden="true"><use href="#meridian"/></svg>Meridian</a>
+        <a class="cta" href="downloads/Meridian-Mac.zip" download data-dialog="release"><svg class="icon" aria-hidden="true"><use href="#apple"/></svg>Download for Mac</a>
+      </div>
+      <div class="foot-links">
+        <span>Personal VPN for Mac &nbsp;·&nbsp; v1.0 preview</span>
+        <nav aria-label="Resources">
+          <a href="guide.html">Setup guide</a>
+          <a href="guide.html#privacy">Privacy</a>
+          <a href="downloads/TESTING.txt">Test record</a>
+          <a href="downloads/Meridian-Full-Source.zip" download data-dialog="source">Source code</a>
+          <a href="https://github.com/nicolascheng78/meridian-for-mac">GitHub</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <dialog id="release" aria-labelledby="release-h">
+    <button class="close minimal" aria-label="Close download details" data-close><svg class="icon"><use href="#cross"/></svg></button>
+    <img alt="" class="app-mark" src="assets/mark.png" width="76" height="76">
+    <h2 id="release-h">Meridian for Mac</h2>
+    <p class="version">Preview 1.0 &nbsp;·&nbsp; macOS 13+ &nbsp;·&nbsp; Apple silicon &amp; Intel</p>
+    <p><b>This preview hasn’t been tested on a Mac.</b> It uses an ad hoc signature and Apple hasn’t notarized it. Only open a copy you trust. Keep Mac security protections enabled.</p>
+    <p>Unzip the download, read <b>Start Here</b>, then drag Meridian into Applications. Run <b>Settings → Check this Mac</b> before renting a VPS. This version has no kill switch.</p>
+    <a href="downloads/Meridian-Mac.zip" class="solid" download><svg class="icon" aria-hidden="true"><use href="#apple"/></svg>Download ZIP · 15.8 MB</a>
+    <div class="sub-links"><button class="minimal" data-dialog="source">Source code</button><a href="downloads/SHA256SUMS.txt">Checksums</a><a href="downloads/TESTING.txt">Test record</a></div>
+  </dialog>
+  <dialog id="example-exit" aria-labelledby="exit-h">
+    <button class="close minimal" aria-label="Close example exit" data-close><svg class="icon"><use href="#cross"/></svg></button>
+    <h2 id="exit-h">Example exit</h2>
+    <p>These are sample addresses. This demo never checks your IP address or changes your connection.</p>
+    <dl class="exit-table">
+      <div><dt>Selected country</dt><dd id="chosen-country">Singapore</dd></div>
+      <div><dt>Server address</dt><dd id="chosen-address">203.0.113.18</dd></div>
+      <div><dt>Observed address</dt><dd id="observed-address">203.0.113.18</dd></div>
+    </dl>
+    <p>In the Mac app, <b>Check exit</b> asks Cloudflare which address and country it sees. When those match your chosen server, Meridian shows <b>Exit verified</b>.</p>
+    <button class="solid" data-close>Back to demo</button>
+  </dialog>
+  <dialog id="settings" aria-labelledby="settings-h">
+    <button class="close minimal" aria-label="Close settings preview" data-close><svg class="icon"><use href="#cross"/></svg></button>
+    <h2 id="settings-h">Mac settings</h2>
+    <p>In the Mac app, turn on <b>Open at login</b> to keep the globe handy. Hold Command and drag the icon to place it beside the clock.</p>
+    <p><b>Check this Mac</b> checks your installation, local tools, Keychain access and network settings. This website demo leaves your Mac unchanged.</p>
+    <a class="solid" href="guide.html#maccheck">Read the Mac checklist</a>
+  </dialog>
+  <dialog id="deepseek" aria-labelledby="deepseek-h">
+    <button class="close minimal" aria-label="Close assistant preview" data-close><svg class="icon"><use href="#cross"/></svg></button>
+    <h2 id="deepseek-h">Ask DeepSeek</h2>
+    <p>In Meridian for Mac you can ask setup questions and request an explanation of your safety report. Add your own API key in the app. Your Mac saves it in Keychain.</p>
+    <p>API fees may apply. You decide when to send a question or report. Keep passwords, keys and logs out of chat.</p>
+    <a href="#safety" id="view-advice" class="solid">See an example review</a>
+    <div class="sub-links"><a href="guide.html#support">Assistant setup guide</a></div>
+  </dialog>
+  <dialog id="report" aria-labelledby="report-h">
+    <button class="close minimal" aria-label="Close sample report" data-close><svg class="icon"><use href="#cross"/></svg></button>
+    <h2 id="report-h">Sample report</h2>
+    <p>The app sends these labels and results together with instructions for explaining them. It only sends a report when you approve it.</p>
+    <pre>Saved Mac VPN configuration
+Client identity and destination — pass
+Client certificate lifetime — pass
+TLS 1.3 and server authentication — pass
+Tunnel routing and IPv6 settings — pass
+Local credential storage — pass
+
+Read-only VPS checks
+VPN service and listener — pass
+Server configuration matches — pass
+VPN certificate authority matches — pass
+Private server key permissions — pass
+Server certificate and expiry — pass
+Meridian firewall and forwarding — pass
+Password sign-in disabled by default — review
+Root password login restricted — pass
+No restart request found — pass
+OpenVPN matches cached update list — pass
+
+No kill switch. Cloud firewall, live leaks and host integrity not verified.</pre>
+    <button class="solid" data-close>Back to example</button>
+  </dialog>
+  <dialog id="source" aria-labelledby="source-h">
+    <button class="close minimal" aria-label="Close source download" data-close><svg class="icon"><use href="#cross"/></svg></button>
+    <h2 id="source-h">Source code</h2>
+    <p>The complete v1.0 archive includes Meridian, the OpenVPN and OpenSSL source releases, build instructions, licenses and tests.</p>
+    <a class="solid" id="get-source" href="downloads/Meridian-Full-Source.zip" download>Download source · 61.5 MB</a>
+    <div class="sub-links">
+      <a href="downloads/SHA256SUMS.txt">SHA-256 checksums</a>
+      <a href="https://github.com/nicolascheng78/meridian-for-mac/tree/main/Meridian">Browse on GitHub</a>
+    </div>
+  </dialog>
+</body>
+</html>
