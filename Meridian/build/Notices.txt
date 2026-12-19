@@ -1,0 +1,28 @@
+Meridian 1.0 for macOS
+
+This application includes OpenVPN® 2.6.24, a separate executable built
+from the official release source, under GNU GPL version 2 with the
+OpenSSL linking exception and component licenses in OpenVPN-COPYING.txt.
+OpenVPN is a trademark of OpenVPN Inc. Meridian is independent of OpenVPN
+Inc. This software is provided without warranty, including the implied
+warranties of merchantability or fitness for a particular purpose.
+
+The source distribution provided alongside Meridian-Mac.zip is
+Meridian-Full-Source.zip. It contains the corresponding OpenVPN and
+OpenSSL release archives in upstream/, the build scripts, the cross-build
+headers and the application source. Redistributors should supply the
+corresponding source too. A SHA-256 file accompanies the release.
+
+OpenVPN links OpenSSL 3.5.10, distributed under Apache License 2.0.
+MeridianCore includes the Go runtime, standard library and golang.org/x/sys.
+The cross build uses Zig compiler support code. The corresponding
+license notices are in this directory.
+
+https://openvpn.net/community/
+https://www.openssl.org/
+https://go.dev/
+https://pkg.go.dev/golang.org/x/sys
+
+The optional service uses your own DeepSeek API account. No API access,
+cloud servers, data plans or subscriptions are included. Product names
+belong to their respective owners.

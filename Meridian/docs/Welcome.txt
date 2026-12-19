@@ -1,0 +1,33 @@
+Meridian 1.0   /   Personal VPN for Mac
+macOS 13 Ventura or later   ·   Apple silicon and Intel
+
+Start by opening “Start Here.html” in your browser. It works offline.
+
+1. Drag Meridian.app into Applications. Open it and click the globe near the clock.
+2. Try Settings → Check this Mac before renting a server. Use Open at login to
+   keep the globe handy. Hold Command and drag the icon to move it.
+3. Choose a VPS in Help & FAQ. One location needs one fresh server. Start with
+   Ubuntu 24.04 LTS, 1 vCPU, 1 GB RAM, 20 GB SSD and a stable public IPv4.
+   Allow SSH and the VPN’s TCP port in your provider's firewall.
+4. Choose Add your first server. Confirm the host fingerprint with the provider.
+   Only use a fresh server you control. Use the walkthrough if you're unsure.
+5. Review the saved setup with Safety check. Check VPS too runs a read-only
+   inspection over SSH. DeepSeek is optional. Add your own API key in Keychain
+   through the app, preview the report, then send only if you want an AI review.
+6. Click Connect and approve the Mac administrator prompt you initiated.
+   Use Check exit to compare the observed public address with the server.
+
+This personal build has an ad hoc signature and no Apple notarization. It was
+built on Linux. The macOS interface, administrator and Keychain prompts and
+actual Mac tunnel still need a Mac test. Check the source and download before
+opening. If you trust the copy and macOS blocks it, see the app-specific steps
+in Help & FAQ under Troubleshooting. Leave Mac security protections enabled.
+
+There is no kill switch. When the VPN drops or disconnects, ordinary network
+traffic can resume. Server rental and API charges are separate. Removing the app
+doesn't cancel hosting. Check local rules, provider policies and service terms.
+A server location cannot guarantee access to a specific network or service.
+
+See Meridian.app → Show Package Contents → Contents → Resources → Licenses
+for component notices. The separate Meridian-Full-Source.zip contains the
+corresponding source and build instructions.

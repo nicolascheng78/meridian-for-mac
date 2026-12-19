@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<title>Meridian</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="safety.css">
+<script defer src="app.js"></script>
+<script defer src="safety.js"></script>
+</head>
+<body>
+<main id="app">
+  <section class="page home" id="home">
+    <div class="poster" id="poster">
+      <div class="starlight" aria-hidden="true"><i></i><i></i><i></i></div>
+      <header class="brandbar">
+        <span class="brand"><i data-icon="meridian"></i>Meridian</span>
+        <div class="row"><button class="iconbutton" data-do="help" aria-label="Help and FAQ" title="Help & FAQ"><i data-icon="help"></i></button><button class="iconbutton" data-do="settings" aria-label="Settings" title="Settings"><i data-icon="settings"></i></button></div>
+      </header>
+      <div class="destination">
+        <span id="badge" class="badge"><span class="dot"></span><span id="statusText" role="status">Starting…</span></span>
+        <h1 id="place">Meridian</h1>
+      </div>
+    </div>
+    <div class="panel-body">
+      <button id="mainButton" class="primary main-button" data-do="primary" disabled>Starting…</button>
+      <div id="empty" class="empty" hidden>
+        <h2>Your first connection</h2>
+        <p>Meridian uses a small server you rent, called a VPS. Choose one in the country you want to connect through.</p>
+        <div class="group">
+          <button class="link-row" data-do="buy"><span class="tint"><i data-icon="server"></i></span><span class="copy"><b>Choose a VPS</b><small>Compare plans and estimate data</small></span><i data-icon="external"></i></button>
+          <button class="link-row" data-do="walk"><span class="tint gold"><i data-icon="book"></i></span><span class="copy"><b>Setup walkthrough</b><small>From purchase to first connection</small></span><i data-icon="external"></i></button>
+        </div>
+      </div>
+      <div id="saved" hidden>
+        <div id="stats" class="stats">
+          <div><small><i data-icon="down"></i> Download</small><b id="down">—</b></div>
+          <div><small><i data-icon="up"></i> Upload</small><b id="up">—</b></div>
+          <div><small><i data-icon="clock"></i> Duration</small><b id="duration">—</b></div>
+        </div>
+        <div class="between row section-head"><h2>Locations</h2><button data-do="add" class="text-button" id="addButton"><i data-icon="plus"></i>Add server</button></div>
+        <div id="locations" class="locations" aria-label="My servers"></div>
+      </div>
+    </div>
+    <div class="footer" id="homeFooter">
+      <button data-do="exit" id="exitButton"><i data-icon="shield"></i>Check exit</button>
+      <button data-do="safety" id="safetyButton" hidden><i data-icon="shield"></i>Safety check</button>
+      <button data-do="chat"><i data-icon="spark"></i>Ask DeepSeek</button>
+    </div>
+  </section>
+
+  <section class="page inner" id="setup" hidden>
+    <header class="page-head"><button class="iconbutton" data-do="home" aria-label="Back"><i data-icon="back"></i></button><h2 id="setupTitle">Add server</h2><button class="iconbutton" data-do="walk" title="Setup walkthrough" aria-label="Setup walkthrough"><i data-icon="help"></i></button></header>
+    <form id="serverForm" class="form view-scroll" autocomplete="off" novalidate>
+      <div id="countryArea">
+        <label>Where is your VPS?</label>
+        <div class="country-choice" id="choices" role="group" aria-label="Server country">
+          <button type="button" data-do="country" data-value="SG"><span class="flag sg"></span>Singapore</button>
+          <button type="button" data-do="country" data-value="ID"><span class="flag id"></span>Indonesia</button>
+          <button type="button" data-do="country" data-value="other"><i data-icon="globe"></i>Other</button>
+        </div>
+        <select id="country" aria-label="Other country" hidden></select>
+        <p class="hint">Match the region in your hosting dashboard.</p>
+      </div>
+      <div id="connectionFields">
+        <label for="host">Public IPv4 address</label>
+        <input id="host" type="text" placeholder="e.g. 203.0.113.42" maxlength="15" spellcheck="false" autocapitalize="off">
+        <label for="user">SSH username</label>
+        <input id="user" spellcheck="false" maxlength="32" value="root" placeholder="root or ubuntu" autocapitalize="off">
+        <p class="hint">Use the login from your provider. You’ll enter any password in Terminal.</p>
+        <div class="group compact">
+          <button type="button" data-do="identity" class="link-row"><i data-icon="key"></i><span id="fileText">Choose SSH key file</span><small id="fileHint">Optional</small><i data-icon="next"></i></button>
+          <button type="button" data-do="advanced" class="link-row" aria-expanded="false" id="advancedButton"><i data-icon="sliders"></i>Advanced<small>Ports & city</small><i data-icon="next"></i></button>
+        </div>
+      </div>
+      <div id="advanced" hidden>
+        <div class="ports" id="ports">
+          <div><label for="ssh">SSH port</label><input id="ssh" inputmode="numeric" maxlength="5" value="22"></div>
+          <div><label for="port">VPN port</label><input id="port" inputmode="numeric" maxlength="5" value="443"></div>
+        </div>
+        <label for="city">City <small>Optional</small></label>
+        <input id="city" maxlength="38" placeholder="As shown by your provider" spellcheck="false">
+      </div>
+      <button class="sr-only" type="submit" tabindex="-1">Continue</button>
+    </form>
+    <div class="actions"><button class="primary" data-do="review" id="reviewButton">Review setup<i data-icon="right"></i></button></div>
+  </section>
+
+  <section class="page inner" id="review" hidden>
+    <header class="page-head"><button class="iconbutton" data-do="editDraft" aria-label="Edit details"><i data-icon="back"></i></button><h2>Review setup</h2><button class="iconbutton" data-do="walk" aria-label="Setup walkthrough"><i data-icon="help"></i></button></header>
+    <div class="view-scroll content review-body">
+      <div id="reviewData"></div>
+      <h2>What happens next</h2>
+      <ol class="steps">
+        <li><b>Use a fresh VPS.</b> Meridian installs OpenVPN and sets up forwarding and firewall rules.</li>
+        <li>Allow inbound <b id="reviewPort">TCP 443</b> in the provider’s firewall. Keep SSH access open.</li>
+        <li id="reviewSignIn">In Terminal, check the host fingerprint against the provider’s console and sign in if asked.</li>
+      </ol>
+      <p class="footnote">Your private client key stays on this Mac.</p>
+    </div>
+    <div class="actions">
+      <button class="primary" id="install" data-do="install"><i data-icon="terminal"></i>Set up in Terminal</button>
+      <button class="alternate" id="useTerminal" data-do="useTerminal" hidden>Use Terminal instead</button>
+    </div>
+  </section>
+
+  <section class="page inner" id="provision" hidden>
+    <header class="page-head"><button class="iconbutton" data-do="home" aria-label="Back"><i data-icon="back"></i></button><h2>Server setup</h2><button class="iconbutton" data-do="walk" aria-label="Setup walkthrough"><i data-icon="help"></i></button></header>
+    <div class="view-scroll content" id="provisionBody">
+      <div id="progressSummary"></div>
+      <div role="status" aria-live="polite">
+        <h2 id="stepTitle"></h2>
+        <p id="stepHint"></p>
+      </div>
+      <div id="confirmServer" hidden>
+        <div class="fingerprint"><small id="hostAlgorithm"></small><code id="hostFingerprint"></code></div>
+        <p>Check every character. If the codes differ or you can’t verify it, stop here. Meridian waits up to five minutes.</p>
+        <button data-do="fingerprintHelp" class="inline-link"><i data-icon="book"></i>Where do I find the code?<i data-icon="external"></i></button>
+      </div>
+      <ol id="steps">
+        <li>Verify the server</li>
+        <li>Sign in with your key</li>
+        <li>Install OpenVPN</li>
+        <li>Check the service</li>
+      </ol>
+    </div>
+    <div class="actions">
+      <button class="primary" id="matchHost" data-do="confirmHost" hidden><i data-icon="shield"></i>The fingerprints match</button>
+      <button class="alternate" id="cancelSetup" data-do="cancelSetup">Stop setup</button>
+    </div>
+  </section>
+
+  <section id="safety" class="page inner" hidden>
+    <header class="page-head"><button class="iconbutton" data-do="home" aria-label="Back"><i data-icon="back"></i></button><h2>Safety check</h2><button class="iconbutton" data-do="safetyHelp" aria-label="About these checks"><i data-icon="help"></i></button></header>
+    <div class="view-scroll content" id="safetyBody">
+      <div id="safetyStatus" class="status-panel" role="status">
+        <div class="row"><i data-icon="shield"></i><span id="safetyName"></span></div>
+        <h2 id="safetyHeadline">Checking saved configuration…</h2>
+        <p id="safetyScope"></p>
+      </div>
+      <button class="link-row" data-do="inspect" id="inspectButton"><span class="tint"><i data-icon="server"></i></span><span class="copy"><b id="inspectLabel">Check VPS too</b><small>Read-only check over SSH</small></span><i data-icon="next"></i></button>
+      <div class="between row findings-head"><h3>Findings</h3><small id="safetyTime"></small></div>
+      <div id="findings"></div>
+      <p class="hint">A check can miss problems. It can’t prove a server is safe or detect every leak. Meridian has no kill switch.</p>
+      <button class="inline-link" data-do="refreshSafety">Run configuration check again</button>
+    </div>
+    <div class="actions"><button class="primary" data-do="previewReview" id="previewReview"><i data-icon="spark"></i>Review with DeepSeek</button><small>Optional. Preview the report before sending.</small></div>
+  </section>
+
+  <section id="vpsCheck" class="page inner" hidden>
+    <header class="page-head"><button class="iconbutton" data-do="safetyBack" aria-label="Back to report"><i data-icon="back"></i></button><h2>Check VPS</h2><button class="iconbutton" data-do="safetyHelp" aria-label="About these checks"><i data-icon="help"></i></button></header>
+    <div class="view-scroll content" id="inspectBody">
+      <div id="inspectSummary"></div>
+      <p>Meridian uses the same trusted SSH login to check the VPN service, firewall, sign-in settings and updates. It won’t edit the configuration or send results to DeepSeek.</p>
+      <div class="ports">
+        <div><label for="checkUser">SSH username</label><input id="checkUser" maxlength="32" autocomplete="off" spellcheck="false" autocapitalize="off"></div>
+        <div><label for="checkPort">SSH port</label><input id="checkPort" maxlength="5" inputmode="numeric" value="22" autocomplete="off"></div>
+      </div>
+      <div class="group compact"><button class="link-row" data-do="identity" id="inspectIdentity"><i data-icon="key"></i><span id="inspectFileText">Choose SSH key file</span><small id="inspectFileHint">Optional</small><i data-icon="next"></i></button></div>
+      <p class="hint" id="inspectNote">For a password or default key, use Terminal. Your password stays with SSH.</p>
+      <p id="inspectStatus" role="status" hidden></p>
+    </div>
+    <div class="actions">
+      <button class="primary" id="runInspect" data-do="runInspect">Check in Terminal</button>
+      <button class="alternate" id="inspectTerminal" data-do="inspectTerminal" hidden>Use Terminal instead</button>
+    </div>
+  </section>
+
+  <section id="reviewAI" class="page inner" hidden>
+    <header class="page-head"><button class="iconbutton" data-do="safetyBack" aria-label="Back to report"><i data-icon="back"></i></button><h2>DeepSeek review</h2><button class="iconbutton" data-do="safetyHelp" aria-label="About these checks"><i data-icon="help"></i></button></header>
+    <div class="view-scroll content" id="reviewAIBody">
+      <div id="responseAI" hidden>
+        <div class="row ai-title"><i data-icon="spark"></i><b id="replyTitle">Reviewing…</b></div>
+        <div id="safetyReply" role="status"></div>
+        <p class="hint">AI can be wrong. Compare this with the original findings before acting. Nothing was changed.</p>
+      </div>
+      <div id="reportPreview">
+        <h2>What DeepSeek will see</h2>
+        <p id="disclosure">Only these results and general review instructions are sent. No server address, keys, raw files or chat history are included. The API sees your connection’s public IP.</p>
+        <pre id="previewPayload"></pre>
+        <button data-do="getKey" class="inline-link" id="safetyGetKey">Get a DeepSeek API key<i data-icon="external"></i></button>
+      </div>
+      <div class="inline-error" id="reviewProblem" role="alert" hidden></div>
+    </div>
+    <div class="actions"><button class="primary" id="reviewSend" data-do="reviewSend">Send to DeepSeek</button><small id="reviewBilling">Uses your DeepSeek API account. Fees may apply.</small></div>
+  </section>
+
+  <section id="settings" class="page inner" hidden>
+    <header class="page-head"><button class="iconbutton" data-do="home" aria-label="Back"><i data-icon="back"></i></button><h2>Settings</h2><button class="iconbutton" data-do="help" aria-label="Help and FAQ"><i data-icon="help"></i></button></header>
+    <div class="content view-scroll preferences">
+      <h3>Menu bar</h3>
+      <div class="group compact">
+        <button class="link-row" data-do="login" role="switch" id="toggleLogin" aria-checked="false"><i data-icon="mac"></i><span id="loginLabel">Open at login</span><span class="toggle"></span></button>
+      </div>
+      <p class="hint">Starts Meridian in the menu bar. You choose when to connect.</p>
+      <h3>DeepSeek assistant</h3>
+      <div class="group compact">
+        <button class="link-row" data-do="editKey"><i data-icon="key"></i><span id="keyLabel">Add API key</span><i data-icon="next"></i></button>
+        <button class="link-row danger" data-do="removeKey" id="removeKey" hidden><i data-icon="trash"></i>Remove API key</button>
+      </div>
+      <p class="hint">Optional. API requests use your own DeepSeek account. Your key is saved in macOS Keychain.</p>
+      <h3>VPN</h3>
+      <div class="group compact">
+        <button class="link-row" data-do="checkMac" id="checkMac"><i data-icon="mac"></i><span id="checkMacLabel">Check this Mac</span><i data-icon="next"></i></button>
+        <button class="link-row" data-do="privacy"><i data-icon="lock"></i>Connection & privacy<i data-icon="next"></i></button>
+        <button class="link-row" data-do="help"><i data-icon="book"></i>Help & FAQ<i data-icon="external"></i></button>
+        <button class="link-row" data-do="quit"><i data-icon="power"></i>Quit Meridian</button>
+      </div>
+      <p class="version">Meridian 1.0 &nbsp;·&nbsp; OpenVPN 2.6.24</p>
+    </div>
+  </section>
+
+  <section id="chat" class="page inner" hidden>
+    <header class="page-head"><button class="iconbutton" data-do="home" aria-label="Back"><i data-icon="back"></i></button><h2>Ask DeepSeek</h2><button class="iconbutton" data-do="clearChat" title="Clear chat" aria-label="Clear chat"><i data-icon="trash"></i></button></header>
+    <div id="conversation" class="view-scroll content">
+      <div class="chat-welcome" id="chatWelcome">
+        <div class="gem"><i data-icon="spark"></i></div>
+        <h2>Setup help, in your language</h2>
+        <p>Ask about choosing a server, connecting or troubleshooting.</p>
+        <div id="needKey">
+          <button class="primary" data-do="editKey"><i data-icon="key"></i>Add DeepSeek API key</button>
+          <button class="text-button" data-do="getKey">Get an API key<i data-icon="external"></i></button>
+          <p class="footnote">Use your own API account. DeepSeek may charge for requests. Your key stays in Keychain and is used only to authenticate with DeepSeek.</p>
+          <button class="secondary" data-do="help"><i data-icon="book"></i>Use the free offline FAQ</button>
+        </div>
+        <div id="suggestions" hidden>
+          <button data-do="suggest">How do I choose a VPS?</button>
+          <button data-do="suggest">Where do I find my SSH username?</button>
+          <button data-do="suggest">Why won’t my VPN connect?</button>
+        </div>
+      </div>
+      <div id="messages" aria-live="polite"></div>
+      <div id="chatError" class="inline-error" role="alert" hidden></div>
+    </div>
+    <div class="compose" id="compose" hidden>
+      <div class="row"><textarea id="question" rows="2" maxlength="1200" placeholder="Ask a setup question…" aria-label="Message for DeepSeek"></textarea><button class="send" id="send" data-do="send" aria-label="Send"><i data-icon="up"></i></button></div>
+      <small>Questions and recent replies go to DeepSeek. Never send secrets. Answers can be wrong. API fees may apply.</small>
+    </div>
+  </section>
+</main>
+<div id="cover" hidden>
+  <section role="dialog" aria-modal="true" id="dialog" aria-labelledby="dialogTitle">
+    <div class="grip"></div>
+    <h2 id="dialogTitle"></h2><div id="dialogBody"></div>
+    <div id="dialogButtons"></div>
+  </section>
+</div>
+<div id="toast" role="alert" hidden><span id="toastText"></span><button aria-label="Dismiss" class="iconbutton" data-do="dismiss"><i data-icon="close"></i></button></div>
+</body></html>

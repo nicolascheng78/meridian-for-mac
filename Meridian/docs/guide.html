@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-{{SCRIPT_HASH}}'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Meridian · Help & FAQ</title>
+<style>{{STYLE}}</style>
+</head>
+<body>
+<div class="shell">
+<aside>
+  <div class="identity"><img src="{{ICON}}" alt=""><div><b>Meridian</b><span>Help & FAQ</span></div></div>
+  <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="Search help" aria-label="Search help" id="search"><kbd>/</kbd></label>
+  <nav aria-label="Help topics">
+    <strong>Getting started</strong>
+    <a href="#start">Start here</a>
+    <a href="#buy">Choose a VPS</a>
+    <a href="#usage">Data calculator</a>
+    <a href="#setup">Setup walkthrough</a>
+    <strong>Using Meridian</strong>
+    <a href="#connect">Connect & switch</a>
+    <a href="#safety">Safety check</a>
+    <a href="#support">Ask DeepSeek</a>
+    <a href="#faq">Troubleshooting</a>
+    <a href="#privacy">Privacy & security</a>
+    <a href="#remove">Remove or cancel</a>
+    <a href="#words">Glossary</a>
+  </nav>
+  <div class="side-bottom"><i></i> Offline guide <span>1.0</span></div>
+</aside>
+<main id="main" tabindex="-1">
+<div class="paper">
+<div class="toolbar"><button id="prev" aria-label="Previous topic">←</button><button id="next" aria-label="Next topic">→</button><span id="breadcrumb">Start here</span><span id="offline">Available offline</span></div>
+<div id="results" hidden><div class="kicker">Search</div><h1>Find an answer</h1><p id="matchCount" aria-live="polite"></p><div id="matches"></div></div>
+<section class="topic" id="start">
+  <div class="hero">
+    <img src="{{LIGHTHOUSE}}" alt="">
+    <div><div class="kicker">Meridian for Mac</div><h1>Your first<br>connection</h1><p>One Mac. One rented server.<br>Start with one country.</p></div>
+  </div>
+  <p class="lead">Meridian connects your Mac to a small computer you rent in another location. That computer is called a <b>VPS</b>. Websites usually see the server’s public address while you’re connected.</p>
+  <div class="two">
+    <a class="route" href="#buy"><b>I need a server <em>→</em></b><span>Pick a plan in Singapore, Indonesia or another region.</span></a>
+    <a class="route" href="#setup"><b>I have a server <em>→</em></b><span>Find your login details and let Meridian set it up.</span></a>
+  </div>
+  <article>
+    <h2>What you’ll need</h2>
+    <ul class="checks"><li>A Mac with <b>macOS 13 Ventura or later</b>, Apple silicon or Intel, and an administrator who can approve connections. Check <b>Apple menu → About This Mac</b>.</li><li>A fresh, dedicated Linux VPS. One server provides one exit location. Singapore and Indonesia together require two separate servers.</li><li>The server’s public IPv4 address, login name and SSH key file or password. Keep them private. No DeepSeek key is needed for the VPN.</li></ul>
+    <p>A small server typically costs a few dollars each month. The provider bills you even while the VPN is disconnected. Start monthly and set a spending alert.</p>
+  </article>
+  <article>
+    <h2>Install on your Mac</h2>
+    <ol><li>Double-click the downloaded ZIP. In the extracted folder, drag <b>Meridian.app</b> to <b>Applications</b>. If Finder hides the extension, look for the sunset globe icon.</li>
+    <li>Open Meridian. This personal build is ad-hoc signed. Apple hasn’t verified the developer or notarized the app. If macOS prevents it from opening, check where the file came from and see <a href="#faq-gatekeeper">Apple’s security prompt</a> before proceeding.</li>
+    <li>Find the globe at the top right of your screen. Click it to open the panel. You can hold <kbd>⌘</kbd> and drag the icon to reposition it. Use <b>Settings → Open at login</b> to keep it available after a restart.</li>
+    <li>Before renting a VPS, choose <b>Settings → Check this Mac</b>. You can <a href="#maccheck">read about the local checks</a> if something needs attention.</li></ol>
+    <div class="note"><b>Before paying</b><p>Check local rules, the host’s VPN policy, and each service’s location requirements. On networks in mainland China, SSH or VPN traffic may be blocked. A server abroad cannot guarantee Claude, YouTube or any other service will work.</p></div>
+  </article>
+</section>
+<section class="topic" id="buy" hidden>
+  <div class="kicker">Buying guide</div><h1>Choose a VPS</h1>
+  <p class="lead">Choose a basic Linux virtual machine with its own public IPv4 address. For one person, a small shared-CPU plan is usually enough.</p>
+  <div class="recipe"><span>Good starting plan</span><h2>Ubuntu 24.04 LTS</h2>
+   <div class="specs"><div><b>1</b> vCPU</div><div><b>1 GB</b> RAM</div><div><b>20 GB</b> SSD</div><div><b>1 TB</b> transfer / mo</div></div>
+   <p>Public IPv4 · Standard Linux VM · TUN support · SSH access</p>
+   <button id="copyPlan">Copy shopping list</button>
+   <textarea id="shoppingList" readonly aria-label="Server shopping list" hidden>Fresh Linux VPS for a personal VPN. Ubuntu 24.04 LTS, 1 shared vCPU, 1 GB RAM, 20 GB SSD, 1 TB monthly data transfer and a port speed of 100 Mbps or better. Needs a dedicated, stable public IPv4, TUN, systemd, root or passwordless sudo, inbound SSH and inbound TCP 443. Confirm that personal VPNs are allowed and check transfer overage prices.</textarea>
+  </div>
+  <article id="plans">
+    <h2>Two examples to compare</h2>
+    <div class="plan"><div><b>Singapore</b><span>DigitalOcean · Basic Droplet · SGP1</span></div><strong>$6 <small>/ month</small></strong></div>
+    <p>The regular shared-CPU example has 1 vCPU, 1 GiB RAM, 25 GiB SSD and 1,000 GiB of outbound transfer. Use the <b>Ubuntu 24.04 LTS</b> image. Check the <a href="https://www.digitalocean.com/pricing/droplets">current plan</a> and <a href="https://docs.digitalocean.com/platform/regional-availability/">region</a>.</p>
+    <div class="plan"><div><b>Jakarta or Singapore</b><span>AWS Lightsail · Linux/Unix with public IPv4</span></div><strong>$7 <small>/ month</small></strong></div>
+    <p>The example bundle has 2 vCPUs, 1 GB RAM and 40 GB SSD. Lightsail lists 2 TB of transfer in Singapore and <b>1 TB in Jakarta</b>. Both inbound and outbound data count. Jakarta may need activation in your AWS account. Check <a href="https://aws.amazon.com/lightsail/pricing/">pricing</a> and <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/understanding-regions-and-availability-zones-in-amazon-lightsail.html">available regions</a>.</p>
+    <p class="fine">USD examples checked December 19, 2026. Taxes, extras, availability and regional allowances can change. These are examples only. Meridian doesn’t sell hosting, receive commissions or create an account for you.</p>
+  </article>
+  <article>
+    <h2>What do all those numbers mean?</h2>
+    <table><thead><tr><th>Plan feature</th><th>Choice for one person</th></tr></thead><tbody>
+      <tr><th>CPU / vCPU</th><td>1 shared core handles typical browsing. Choose 2 if the price is similar or the server struggles under load. No GPU required.</td></tr>
+      <tr><th>RAM / memory</th><td>These mean the same thing. Start with 1 GB. Choose 2 GB for extra room during updates. Skip 512 MB plans for easier maintenance.</td></tr>
+      <tr><th>SSD / disk</th><td>20–25 GB is comfortable for Linux, OpenVPN and updates. Streaming a video through a server doesn’t save that video on its disk.</td></tr>
+      <tr><th>Data transfer</th><td>A monthly traffic allowance measured in GB or TB. Light browsing can fit 100–250 GB. For video, try the <a href="#usage">calculator</a>. 1 TB is roughly 1,000 GB.</td></tr>
+      <tr><th>Port speed</th><td>100 Mbps or more is a reasonable starting point. This is the maximum speed of the server’s network connection. Actual speeds depend on the route, congestion and your Wi-Fi.</td></tr>
+      <tr><th>IPv4</th><td>Choose a dedicated, stable public IPv4. Include the fee in your budget. Skip IPv6-only or shared-address plans. A static IP prevents address changes after stopping and starting a VPS.</td></tr>
+      <tr><th>Extras</th><td>No domain, web hosting panel, paid database, graphics card or TLS certificate purchase needed. Review backup and snapshot fees before accepting add-ons.</td></tr>
+    </tbody></table>
+  </article>
+  <article id="system">
+    <h2>Ubuntu or Debian?</h2>
+    <p><b>Pick Ubuntu 24.04 LTS</b> if you’re new. LTS means long-term support. Select the plain operating system without a preinstalled app. Both x86-64 and Arm64 Linux servers can work with either kind of Mac.</p>
+    <p>Meridian’s installer also recognizes <b>Debian 12, Debian 13 and Ubuntu 26.04</b>. Ubuntu 24.04 is the primary test target. Choose another only if you already know it or the provider doesn’t offer 24.04.</p>
+    <p>Look for a full virtual machine, often called KVM. It needs <b>systemd</b>, an enabled <b>TUN</b> network device, and root access or a user who can use <b>sudo</b> without a password. Ask the provider to confirm these using the shopping list above.</p>
+    <div class="note"><b>Use a fresh server</b><p>Skip shared web hosting, Windows, preconfigured WordPress, and servers already running a website, firewall manager or another VPN. The setup changes forwarding and firewall rules. Never repurpose a work server for this.</p></div>
+  </article>
+  <article>
+    <h2>Which location should I try first?</h2>
+    <p>Choose a region that meets your needs and is allowed for your actual use. Singapore and Jakarta are both available from major hosts. A nearby region can be faster, but distance alone doesn’t predict performance. Look for a monthly or hourly option, a refund policy and a traffic alert. Try one server on your usual network before committing to a second.</p>
+  </article>
+</section>
+<section class="topic" id="usage" hidden>
+  <div class="kicker">Plan your allowance</div><h1>How many GB do I need?</h1>
+  <p class="lead">Video usually matters most. This estimate includes 30 GB of other activity and 20% extra room. Change the settings to fit your month.</p>
+  <div class="calc">
+    <label for="quality">Typical video quality</label>
+    <select id="quality"><option value="0">No streaming</option><option value="1.1">480p · Standard definition</option><option value="2.5">720p · HD</option><option value="5" selected>1080p · Full HD</option><option value="20">2160p · 4K</option></select>
+    <label for="hours">Video per day <output id="hoursText">2 hours</output></label>
+    <input type="range" id="hours" min="0" max="12" step="0.5" value="2">
+    <label for="meter">What does your provider count?</label>
+    <select id="meter"><option value="1">Outbound data only</option><option value="2">Both directions, including Lightsail</option></select>
+    <div id="estimate" aria-live="polite">
+      <div><span>Estimated monthly allowance</span><strong id="total">198 GB</strong></div><div><span>Suggested plan size</span><strong id="suggest">250 GB</strong></div>
+    </div>
+    <p id="equation"></p>
+  </div>
+  <article>
+    <h2>Why would I count YouTube or other video twice?</h2>
+    <p>Your server receives video from a website, then sends it to your Mac. Some plans count only what leaves the VPS. Others count both legs. If the provider doesn’t say, use <b>Both directions</b> to budget conservatively.</p>
+    <p>For example, two hours a day at a 5 Mbps average uses about 135 GB of video in 30 days. After the allowance for other activity and headroom, budget about 198 GB on an outbound-only plan, or 396 GB if both directions count.</p>
+  </article>
+  <article>
+    <h2>How is this calculated?</h2>
+    <p>One hour at 1 Mbps is about 0.45 GB. This calculator uses rough streaming rates of 1.1, 2.5, 5 and 20 Mbps for 480p, 720p, 1080p and 4K. Real video quality, codecs, file downloads, backups and updates vary considerably.</p>
+    <p>Use your provider’s dashboard as the billing record. The menu bar’s upload and download figures cover the current VPN session. Set a spending alert at 75–80% and check the price of extra data.</p>
+  </article>
+</section>
+<section class="topic" id="setup" hidden>
+  <div class="kicker">Guided instructions</div><h1>Set up your server</h1>
+  <p class="lead">Keep this window open beside your provider’s dashboard. Meridian handles the server commands for you.</p>
+  <article>
+    <h2><span class="num">1</span> Create a fresh Linux server</h2>
+    <p>If you already have one that matches the <a href="#buy">shopping list</a>, continue to step 2. Otherwise, choose a provider, secure the account with two-factor authentication and set a billing alert.</p>
+    <details>
+      <summary>DigitalOcean example · Singapore</summary>
+      <ol><li>Choose <b>Create → Droplets</b> and select Singapore (SGP1). Choose <b>Ubuntu 24.04 LTS</b>, Basic and Regular SSD.</li>
+      <li>Choose the 1 GiB plan or larger. Use an SSH key if you have one. If you choose a root password, make it long, unique and store it in a password manager.</li>
+      <li>Name it <b>meridian-sg</b>, review any extras and create the Droplet. Find its public IPv4 on the overview page. The default login on the standard image is usually <b>root</b>.</li></ol>
+      <p><a href="https://docs.digitalocean.com/products/droplets/how-to/create/">Provider walkthrough</a> · <a href="https://docs.digitalocean.com/products/networking/firewalls/how-to/create/">Firewall help</a></p>
+    </details>
+    <details>
+      <summary>AWS Lightsail example · Jakarta or Singapore</summary>
+      <ol><li>Choose <b>Create instance</b>. Pick Asia Pacific (Jakarta) or Asia Pacific (Singapore). If Jakarta is missing, check if the AWS region needs enabling.</li>
+      <li>Choose <b>Linux/Unix → OS Only → Ubuntu 24.04 LTS</b>. Choose a bundle with a public IPv4 address. Select the default regional SSH key or create your own.</li>
+      <li>Create the instance. Under <b>Networking</b>, attach a static IPv4 before setting up Meridian. A temporary public IP may change after stop/start. Check current address fees.</li>
+      <li>For the default key, open <b>Account → SSH keys</b> in Lightsail. Download the private <b>.pem</b> file for that same region and keep it in a private folder. Use <b>ubuntu</b> for Ubuntu or <b>admin</b> for the plain Debian image.</li></ol>
+      <p><a href="https://docs.aws.amazon.com/lightsail/latest/userguide/how-to-create-amazon-lightsail-instance-virtual-private-server-vps.html">Create an instance</a> · <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-ssh-using-terminal.html">Find the SSH key</a> · <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-editing-firewall-rules.html">Firewall steps</a></p>
+    </details>
+  </article>
+  <article id="ports">
+    <h2><span class="num">2</span> Check two incoming connections</h2>
+    <p>In the hosting dashboard, look for <b>Networking</b>, <b>Firewall</b> or <b>Security group</b>. If there is a provider firewall, make sure it applies to your new server and allows these inbound IPv4 rules.</p>
+    <table><thead><tr><th>Protocol and port</th><th>Who needs it</th></tr></thead><tbody>
+    <tr><th>TCP 22 · SSH</th><td>Your Mac during setup and maintenance. Use the provider’s SSH port if different. Restrict to your current public IP when possible. Keep your existing access while testing.</td></tr>
+    <tr><th>TCP 443 · VPN</th><td>Your Mac whenever you connect. Limit the source to your IP if it stays fixed. If you travel, consider how your IP changes and update the rule accordingly. No UDP rule is needed.</td></tr>
+    </tbody></table>
+    <p>Choose <b>Custom TCP</b> if available. Save the rules. Leave the provider’s normal outbound internet access available. Never open every port or disable a firewall just to get connected. If the server uses a local firewall manager, start with a clean dedicated VPS instead.</p>
+  </article>
+  <article id="details">
+    <h2><span class="num">3</span> Add your server on the Mac</h2>
+    <div class="with-shot"><div>
+      <p>Open the globe in the menu bar. Click <b>Add your first server</b> or <b>Add server</b>.</p>
+      <p><b>Country</b> matches the server’s real region. Choose Other to select a different country.</p>
+      <p><b>Public IPv4</b> is the four-part address on the dashboard. Enter just the numbers and dots. Don’t include <code>https://</code>, a port or your username.</p>
+      <p><b>SSH username</b> is the Linux login. For a provider command like <code>ssh ubuntu@203.0.113.42</code>, use <b>ubuntu</b> and the numbers after @. These example numbers cannot be used.</p>
+    </div><figure><img src="{{ADD}}" alt="Meridian Add server form with location choices, address, SSH name, file selector and Advanced settings."><figcaption>Example only</figcaption></figure></div>
+    <p>If you downloaded a private key such as a <b>.pem</b>, click <b>Choose SSH key file</b>. Keep the <b>.pub</b> companion for the server. Meridian can ask to make the selected file readable and writable only by your Mac user. Confirm only for your own private key. If you use a password or a default SSH key, leave this blank.</p>
+    <p><b>Advanced</b> contains SSH port, VPN port and an optional city label. Leave the default ports unless your provider specifies another port. Custom ports must match the provider’s firewall rules and must differ from each other.</p>
+  </article>
+  <article id="terminal">
+    <h2><span class="num">4</span> Review and sign in</h2>
+    <p>Choose <b>Review setup</b>. Check the address carefully. Meridian installs OpenVPN and system packages, enables forwarding and adds firewall rules on that machine. Proceed only on a fresh VPS that you control.</p>
+    <p><b>With a private key file</b>, choose <b>Set up in Meridian</b>. The Mac’s built-in SSH client uses your key. Keep the app running. A question mark beside the globe means you need to check the server identity.</p>
+    <p><b>With a password, a passphrase-protected key or a default key</b>, choose <b>Set up in Terminal</b> or <b>Use Terminal instead</b>. Terminal is the Mac’s built-in text window. If it asks to open the command you just requested, check the name <b>Set up Meridian.command</b>.</p>
+    <details id="fingerprint">
+      <summary>How do I check the SSH fingerprint?</summary>
+      <div class="with-shot"><div>
+      <p>The fingerprint identifies your server. On the first connection, Meridian or Terminal displays a long code starting with <code>SHA256</code>. Compare it with the <b>server host key</b> shown in the provider’s trusted console. Your personal login key has a different fingerprint. Compare the same key type, usually ED25519.</p>
+      <p>In Lightsail choose <b>Connect using SSH</b> in the browser. For a Droplet, open <b>Access → Launch Droplet Console</b>. These provider consoles stay separate from the prompt on your Mac.</p>
+      </div><figure><img src="{{FINGERPRINT}}" alt="Example server fingerprint check inside Meridian."><figcaption>Example only. Yours will differ.</figcaption></figure></div>
+      <p>If the dashboard doesn’t list the fingerprint, paste this read-only command in the <b>provider’s browser console</b> and press Return for the ED25519 key.</p>
+      <pre>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub -E sha256</pre>
+      <p>For RSA replace <code>ed25519</code> with <code>rsa</code>. For ECDSA use <code>ecdsa</code>. Ignore the number before <code>SHA256</code> and the label after the code. Every character of the code must match.</p>
+      <p>Only if they match, select <b>The fingerprints match</b> in Meridian or type <b>yes</b> and press Return in Terminal. If different or you can’t confirm them, stop and ask the provider. Never accept an unexpected change. If the five-minute prompt times out, select <b>Continue setup</b> to retry. SSH may skip this prompt for a server already trusted by your Mac.</p>
+    </details>
+    <p>When asked for a password, enter the VPS login password. If asked for a passphrase, enter the one for your SSH key. Terminal hides your typing, even the dots. Press Return once. Don’t type passwords into the assistant.</p>
+    <p>Wait for <b>Server ready</b> in Meridian or <b>Ready</b> in Terminal. A fresh server can take several minutes to download packages. If setup stops, choose <b>Continue setup</b> on the same saved location and reselect your key file if needed. This reuses the existing VPN credentials.</p>
+  </article>
+  <article>
+    <h2><span class="num">5</span> Connect and check</h2>
+    <p>Click the globe again, select your server, then <b>Connect</b>. Approve the Mac administrator prompt only if you started the connection. This time use your <b>Mac</b> credentials. When the status says Connected, choose <b>Check exit → Check now</b>.</p>
+    <p>For an optional configuration review, select <a href="#safety">Safety check</a>. You can run the checks without an API key.</p>
+    <a class="inline-route" href="#connect">Understand the result →</a>
+  </article>
+</section>
+<section class="topic" id="connect" hidden>
+  <div class="kicker">Everyday use</div><h1>Connect & switch</h1>
+  <div class="with-shot"><div>
+    <p class="lead">Click the globe in your Mac’s top bar. Select the server you want, then click <b>Connect</b>.</p>
+    <p>macOS can ask for administrator approval because the helper creates a temporary network interface, changes routes and selects DNS servers. Only approve a prompt after you click Connect.</p>
+    <p>Once connected, the menu bar icon fills in and shows the country code, such as <b>SG</b> or <b>ID</b>. Click outside the panel to hide it. The VPN stays connected.</p>
+    <p>The illustration and label come from your setup. Check the actual exit separately.</p>
+  </div><figure><img src="{{LIVE}}" alt="Example Singapore connection in the menu bar with Disconnect, usage counters, two locations and Check exit."><figcaption>Example session</figcaption></figure></div>
+  <article id="verify">
+    <h2>How can I tell it works?</h2>
+    <ol><li><b>Connected</b> appears after OpenVPN authenticates and Meridian checks sample IPv4 and IPv6 routes plus the default DNS resolver on your Mac.</li>
+    <li>Choose <b>Check exit → Check now</b>. This optional HTTPS request asks Cloudflare for the public IPv4 and location it sees. It receives the request’s network address just as a website would.</li>
+    <li><b>Exit verified</b> means both the IP and country matched the information you entered at the time of the check. If they differ, see <a href="#faq-exit">Why is my exit different?</a></li></ol>
+    <p>Download, upload and duration reset for each session. A working tunnel doesn’t guarantee access to an individual website.</p>
+  </article>
+  <article>
+    <h2>How do I change country?</h2>
+    <p>Disconnect, then use <b>Add server</b> for a VPS in the second country. Pick the new row and click Connect. You can also select another ready location during a connection and confirm the switch.</p>
+    <div class="note"><b>Traffic can use your ordinary connection during a switch.</b><p>There is no kill switch. Pause sensitive transfers until the new connection is verified. Changing a country label alone won’t change the public exit.</p></div>
+  </article>
+  <article>
+    <h2>How do I disconnect?</h2>
+    <p>Choose <b>Disconnect</b> or right-click the globe and choose Disconnect. Wait for <b>Not connected</b>. The temporary tunnel and DNS changes are removed. Quitting Meridian also stops its connection. Billing for a rented VPS is separate.</p>
+    <p>If you change networks, close your laptop or lose connectivity, check the status again. Reconnect manually if needed. Open at login starts the menu bar app without starting a VPN session.</p>
+  </article>
+  <article>
+    <h2>Can I share one server?</h2>
+    <p>This version is designed for one Mac per VPS. It makes one unique set of credentials. Each person should set up their own server. Don’t copy the encrypted server list, private keys, API keys or passwords to another computer.</p>
+  </article>
+</section>
+<section class="topic" id="safety" hidden>
+  <div class="kicker">Read-only review</div><h1>Safety check</h1>
+  <p class="lead">Start with the free checks on your Mac. For more detail, inspect your own VPS over SSH. You can ask DeepSeek to explain the results after reviewing what will be sent.</p>
+  <article class="with-shot"><div>
+    <h2>Check your configuration</h2>
+    <p>Choose a server that has finished setup. Click <b>Safety check</b> at the bottom of the panel or open the server’s <b>•••</b> menu. You can check a saved profile before connecting.</p>
+    <p>Five local checks cover the client key and address, certificate lifetime, TLS and server authentication, routing and IPv6 settings, and local credential storage. Select any row to read what it means.</p>
+    <p><b>VPS not checked</b> means only the saved configuration was inspected. No server or AI request was made.</p>
+  </div><figure><img src="{{SAFETY}}" alt="Five local checks passed. The VPS has not yet been checked."><figcaption>Example local report</figcaption></figure></article>
+  <article>
+    <h2>Check the VPS too</h2>
+    <ol><li>Choose <b>Check VPS too</b>. Confirm that the address belongs to you. The login name and SSH port from setup are filled in. If they changed, edit them here.</li>
+    <li>Choose your original SSH private key file and click <b>Check VPS now</b>. For a password, default key or passphrase, choose <b>Check in Terminal</b> or <b>Use Terminal instead</b> and sign in through SSH.</li>
+    <li>Wait for <b>Mac and VPS checked</b>. There are now 15 results. The ten server checks use existing administrator access to read settings. They do not install updates, edit firewall rules or restart services. The server can log this SSH sign-in.</li></ol>
+    <p>Meridian checks the service and its listening port, the configuration file, the certificate authority, key permissions, server certificate validity, selected firewall and forwarding rules, two default SSH login policies, a restart request and the cached OpenVPN package candidate.</p>
+    <details><summary>Why was the server check refused?</summary>
+      <p>The Mac must already trust the server’s SSH identity. If the host key changed or is missing, the check stops. Verify the <a href="#fingerprint">fingerprint</a> in your provider console. If the address changed, confirm who owns it before signing in. Don’t ignore a changed-key warning.</p>
+      <p>Confirm the SSH port still lets your current IP through the cloud firewall. Check the username and key, and that the account still has administrator access. A failed sign-in supplies no new findings. If a previous report is shown, check its time.</p>
+    </details>
+  </article>
+  <article class="with-shot"><div>
+    <h2>Read the result</h2>
+    <p><b>Attention</b> means a check failed. Stop using the VPN until you understand unexpected changes to trust, keys or the server configuration. Even a harmless manual edit can cause a mismatch.</p>
+    <p><b>Review</b> means you have a decision to make. For example, try key login in a second window and confirm recovery access before restricting password access. Avoid locking yourself out.</p>
+    <p><b>Unknown</b> means the check lacks evidence. Ask the host about missing tools or stale update data. <b>Passed</b> applies only to the condition described in that row.</p>
+  </div><figure><img src="{{FINDING}}" alt="An example SSH policy finding expanded for an explanation."><figcaption>Example review item</figcaption></figure></article>
+  <article id="ai-check">
+    <h2>Get a second opinion from DeepSeek</h2>
+    <ol><li>Choose <b>Review with DeepSeek</b> to read the report preview. If prompted, <a href="#support">add your own API key</a>. Saving a key alone sends nothing.</li>
+    <li>Scroll through the results. Only if you agree, choose <b>Send to DeepSeek</b>. API fees may apply. For a report more than ten minutes old, run a new check.</li>
+    <li>Compare the assessment with the findings. DeepSeek can explain the risks and suggest priorities. It can’t connect to your VPS, run commands, change settings or certify safety. <b>Stop review</b> interrupts an answer but may still incur a charge.</li></ol>
+    <p>Meridian sends only the displayed check labels and outcomes, scope and limitations, with fixed instructions for the review. No server address, SSH username, location label, fingerprints, key material, config files, logs or chat history are in the report. Your API key authenticates the request. DeepSeek can see the public IP you connect from, which may be your VPS when connected. Your provider’s data policies apply.</p>
+    <p>The report stays in memory while the review is open. Return to the home panel to discard it locally. Requests already received by DeepSeek are unaffected.</p>
+    <div class="note"><b>What a passing report can’t tell you</b><p>A compromised server can give misleading answers. These checks cannot verify the hosting company, every rule or system update, live DNS leaks, a cloud firewall, tracking on a website or regional access. Use <a href="#verify">Check exit</a> separately for the public address. Meridian has no kill switch.</p></div>
+  </article>
+</section>
+<section class="topic" id="support" hidden>
+  <div class="kicker">Optional assistant</div><h1>Ask DeepSeek</h1>
+  <p class="lead">Use your own DeepSeek API account for setup questions or a <a href="#ai-check">safety report review</a>. This guide and the VPN work without it.</p>
+  <article class="with-shot"><div>
+    <h2>Set up the assistant</h2>
+    <ol><li>Open <a href="https://platform.deepseek.com/api_keys">DeepSeek’s API platform</a>. Sign in and check <a href="https://api-docs.deepseek.com/quick_start/pricing/">pricing</a> and API credit. Chat subscriptions and API billing are separate.</li>
+    <li>Create a key for Meridian. Treat it like a password.</li>
+    <li>In Meridian, choose <b>Ask DeepSeek → Add DeepSeek API key</b>. Paste it into the secure Mac dialog and click <b>Save in Keychain</b>. You don’t need to send it to anyone.</li></ol>
+  </div><figure><img src="{{CHAT}}" alt="Ask DeepSeek onboarding with the Add DeepSeek API key button and offline FAQ option."></figure></article>
+  <article>
+    <h2>Ask a question</h2>
+    <p>Type a question in your preferred language or select a suggestion. Click the arrow or press Return to send. Shift-Return adds a line. Click Stop to interrupt a reply. A stopped request can still incur a charge.</p>
+    <blockquote>“I chose Ubuntu on Lightsail. Which username and key file should I use?”</blockquote>
+    <p>Use plain descriptions of errors. Never include passwords, API tokens, SSH keys, addresses, raw logs or personal information. The app checks for some common secret formats and replaces IPv4 addresses, but it can’t recognize everything.</p>
+  </article>
+  <article>
+    <h2>What gets sent?</h2>
+    <p>When you send a question, Meridian contacts <code>api.deepseek.com</code> using the Flash model. It sends your question, up to four previous exchanges and short instructions about the app. The API key authenticates the request. The service can see the public address of that connection. No setup form, private VPN credentials or log files are attached.</p>
+    <p>The assistant has no access to your controls and can’t install software or run commands. Check important answers in this guide or the provider’s documentation. It can make mistakes.</p>
+    <p>Click the trash icon to clear the in-memory conversation or quit Meridian. Removing a key in <b>Settings</b> deletes the local copy. Revoke it separately in the DeepSeek dashboard. Clearing a chat doesn’t delete information already sent to the provider.</p>
+  </article>
+</section>
+<section class="topic" id="faq" hidden>
+  <div class="kicker">Troubleshooting</div><h1>Help & FAQ</h1>
+  <p class="lead">Choose the closest symptom. Keep your password, key files and API keys private when asking for help.</p>
+  <article><h2>Starting the app</h2>
+    <details id="maccheck"><summary>What does Check this Mac do?</summary>
+      <p>In <b>Settings → Check this Mac</b>, Meridian checks the Applications folder, whether it could open the server list, whether the bundled OpenVPN engine launches, whether required Mac tools are present and whether the Mac has a primary IPv4 network. It doesn’t contact a server, send data to DeepSeek or ask for administrator access.</p>
+      <p>If a row says Check, follow the message. Try a trusted fresh copy in Applications and a normal Wi-Fi or Ethernet network. Some managed Macs limit VPNs. These checks cannot test the administrator prompt, a live tunnel or access to particular sites.</p>
+    </details>
+    <details id="faq-gatekeeper"><summary>macOS says the developer can’t be verified</summary>
+      <p>This personal build has an ad-hoc signature. It has no Apple Developer ID or Apple notarization. A checksum can identify an unchanged download, but it cannot establish the identity of the developer. Only use a copy whose source you trust.</p>
+      <p>If you’ve reviewed and trust the build, first try opening Meridian from Applications. Then follow <a href="https://support.apple.com/en-us/102445">Apple’s app-specific instructions</a> in <b>System Settings → Privacy & Security → Open Anyway</b>. Leave Gatekeeper enabled. If the Mac reports malware or a damaged file, stop and obtain a fresh trusted copy. On a managed Mac, ask your administrator.</p>
+    </details>
+    <details><summary>The app opened but I can’t find it</summary><p>Look for the small globe at the top right of the screen, near the clock. Meridian has no Dock window. Try leaving full-screen mode, closing other menu extras or opening Meridian again from Applications. On newer macOS versions, make sure Meridian is visible in the Menu Bar settings.</p></details>
+    <details><summary>Keychain asks for permission</summary><p>Meridian stores a random key for your encrypted server list and, optionally, your DeepSeek API key. Approve access only for the expected Meridian app. If access was denied, unlock the login Keychain and reopen Meridian. Don’t delete the vault key if you still need your servers.</p></details>
+  </article>
+  <article><h2>Setting up a VPS</h2>
+    <details><summary>Which password do I type?</summary><p>In Terminal, use the VPS password for the displayed Linux username, or the passphrase for the SSH key if specifically requested. The Mac administrator prompt during connection asks for your local Mac login. The API key belongs only in the optional assistant’s secure dialog.</p></details>
+    <details><summary>Where do I get the IP and SSH username?</summary><p>In your provider’s console, open the server’s Overview or Networking tab. Copy the public IPv4. The Connect tab usually lists the username. DigitalOcean’s standard images commonly use root. AWS Lightsail’s Ubuntu image uses ubuntu. Its Debian image uses admin.</p></details>
+    <details><summary>Terminal shows “Permission denied (publickey)”</summary><p>Confirm the username and that you chose the private key belonging to that server and region. A file ending in .pub is the public part. In Meridian, return to the saved entry, click Continue setup and select the correct key. If Terminal reports an unprotected key file, use the app’s Make Private prompt on the correct file.</p></details>
+    <details><summary>Terminal warns the host identification changed</summary><p>Stop. A recreated server can legitimately have a new fingerprint, but the warning can also indicate a different machine. Verify the current host fingerprint from the provider’s authenticated console. Ask the provider to help reconcile the saved entry. Leave SSH host checking enabled.</p></details>
+    <details><summary>SSH times out or says connection refused</summary><p>Check that the server is running, its public IPv4 is correct and you allowed the actual SSH port in the provider firewall. If SSH is limited to a source IP, check whether your IP changed. New instances may take a few minutes to finish starting. Test from a network that permits SSH.</p></details>
+    <details><summary>“sudo: a password is required”</summary><p>The setup script runs without an interactive administrator password prompt on the server. Choose a fresh image with a provider-supported root login or a default cloud user with passwordless sudo. Don’t change sudo or SSH security policies just to run the app.</p></details>
+    <details><summary>TUN, systemd or firewall check failed</summary><p>Ask your host whether you have a full Linux VM with TUN enabled and systemd. An active server firewall manager such as UFW or firewalld needs manual administration. Meridian stops instead of disabling it. Use an unused, compatible VPS and keep the provider’s firewall configured.</p></details>
+    <details><summary>Port 443 is busy</summary><p>A website or other app may already be using it. Use a new dedicated server. On a clean server with a reserved port, you can choose a different free TCP port in Advanced and allow that same port at the provider. SSH and VPN ports must differ. A saved pending setup keeps its original VPN port.</p></details>
+    <details><summary>Setup was interrupted or says “already installed”</summary><p>Try <b>Continue setup</b> on the same saved location after any package updates finish. The installer can recognize its own credentials and will refuse to replace a different installation. If you lost the original profile, follow <a href="#remove">removal steps</a> first. Never erase a server containing important data.</p></details>
+  </article>
+  <article><h2>Connecting</h2>
+    <details><summary>“No secure response” or “Couldn’t start the VPN”</summary><p>Confirm the server is online, the IPv4 hasn’t changed and TCP 443 or your custom VPN port is open. Make sure you approved the local Mac prompt. Turn off competing VPNs, complete any Wi-Fi sign-in page and try another permitted network. A firewall or ISP may block OpenVPN even on port 443.</p></details>
+    <details><summary>The Mac didn’t route traffic or set DNS</summary><p>Disconnect other VPNs. A managed DNS profile, security software or a local subnet conflict can prevent the requested routes. Use your usual Wi-Fi connection and retry. If a network is managed, ask its administrator. Leave protective software and management profiles in place.</p></details>
+    <details id="faq-exit"><summary>Why is my exit different or unverified?</summary><p>Check exit compares a Cloudflare response with the actual address and country in your server details. An IP can be registered in one country while its server is in another, or a host can use a different outbound IP. Check the provider’s dashboard and ask the provider to confirm. If Cloudflare can’t be reached, the result is inconclusive.</p></details>
+    <details><summary>Will this work in mainland China or let me use Claude or YouTube?</summary><p>There is no guarantee. Networks can block or throttle SSH, OpenVPN and checkout or API sites. An exit country describes the network endpoint only. Service providers can consider your real location, account and server IP. Follow local law and the terms for each service, including <a href="https://www.anthropic.com/legal/supported-regions">Anthropic’s regional availability</a>. Test one short-term plan first.</p></details>
+    <details><summary>Video buffers or my connection feels slow</summary><p>Reduce playback quality and try again at a different time. Check provider CPU and data charts, local Wi-Fi and route quality. If CPU is consistently saturated, a second core may help. Extra disk space won’t fix a weak route. TCP tunneling can slow down on congested or lossy links.</p></details>
+    <details><summary>After disconnecting, websites won’t load</summary><p>Wait a few seconds for the network to settle. Reconnect to your normal Wi-Fi. If the app quit unexpectedly, reopening it and starting a new connection can recover a saved DNS state. Restart your Mac if the problem persists. On managed networks, ask your administrator before changing DNS.</p></details>
+  </article>
+  <article><h2>Assistant & fees</h2>
+    <details><summary>Do I have to buy an API key?</summary><p>No. The VPN only needs a VPS. DeepSeek is optional and may bill you per request. This local guide is always usable without an API key or internet connection.</p></details>
+    <details><summary>DeepSeek rejected my key or won’t respond</summary><p>Check your API account permissions, balance and service availability. In Settings, replace a key you copied incorrectly. If the service reports a rate limit, wait and retry. Use the offline guide while you wait. Don’t paste the key into chat.</p></details>
+    <details><summary>Why was I billed after disconnecting?</summary><p>VPS rental, extra storage, backups and public IPs may continue until deleted. Review your provider’s billing page and <a href="#remove">cancel unused resources</a>. DeepSeek billing is separate.</p></details>
+  </article>
+</section>
+<section class="topic" id="privacy" hidden>
+  <div class="kicker">Know the limits</div><h1>Privacy & security</h1>
+  <article><h2>What is protected?</h2>
+    <p>Meridian uses the open-source <a href="https://openvpn.net/">OpenVPN</a> 2.6.24 engine with OpenSSL 3.5.10 and mutual certificate authentication. The control connection requires TLS 1.3. Your Mac generates separate credentials for every server. The server gets its own key over SSH. The client private key stays on your Mac.</p>
+    <p>The client sends ordinary IPv4 internet traffic through the tunnel. Public IPv6 routes are directed to the VPN interface and blocked there. This release has no native IPv6 internet service. Some local networks, system services, more specific routes and existing connections can follow different paths.</p>
+    <p>Meridian selects Cloudflare DNS at 1.1.1.1 and 1.0.0.1 during connection and restores the previous settings on normal disconnect. Applications with their own DNS or proxy settings may behave differently.</p>
+    <div class="note"><b>No kill switch</b><p>If setup fails, the VPN drops, you switch servers or the app quits, traffic may use your normal internet connection. Pause sensitive tasks until you’ve verified the connection. Meridian doesn’t guarantee anonymity.</p></div>
+  </article>
+  <article><h2>Who can see what?</h2>
+    <p>Your local network can see that your Mac contacts the VPS. The VPS host can see network metadata and any traffic that isn’t separately encrypted, so continue using HTTPS. The DNS resolver receives domain lookups. Websites can identify you from logins, cookies and other signals.</p>
+    <p>Meridian includes no analytics. Check exit contacts Cloudflare on request. DeepSeek receives the questions you send with recent chat and app instructions, or the <a href="#ai-check">separate check report</a> you explicitly submit. The hosting provider and server may retain their own logs.</p>
+  </article>
+  <article><h2>Keep the server secure</h2>
+    <ul><li>Prefer an SSH key, enable two-factor authentication with the provider, and protect the Mac with a screen lock and FileVault.</li><li>Apply operating system and OpenVPN security updates. Check provider alerts, schedule reboots and review costs regularly. This personal build has no automatic updater. Use an updated trusted build for new client fixes.</li><li>Keep a stable public IP. If it must change, provision a fresh server or remove the old setup first. Don’t change only the label.</li><li>Certificates last three years. Check the expiry date under the server’s <b>•••</b> menu. Plan to replace the installation before expiry. If a Mac or key is lost, revoke access from the provider’s console immediately.</li></ul>
+    <p>Advanced users can review the project’s source archive for the complete installer, client build, third-party licenses and test procedure.</p>
+  </article>
+</section>
+<section class="topic" id="remove" hidden>
+  <div class="kicker">End a connection or subscription</div><h1>Remove or cancel</h1>
+  <div class="note"><b>Disconnecting doesn’t stop a VPS bill.</b><p>Only the hosting provider can end your server rental. Check its dashboard for remaining charges.</p></div>
+  <article><h2>If you no longer want the server</h2>
+    <ol><li>Disconnect Meridian. Make sure the VPS is dedicated to this VPN. Back up anything important and check the server identity in the provider dashboard.</li><li>To permanently delete that VPS, use the provider’s <b>Delete</b> or <b>Destroy</b> action. This erases the machine. Stopping or powering off a VPS may still cost money.</li><li>Review separate charges for static IPs, snapshots, backup subscriptions and disks. Release only resources you know you no longer need. Check the next bill.</li><li>In Meridian, choose <b>••• → Remove from Mac → Delete saved keys</b>. That removes local access only. A running VPS is unaffected.</li></ol>
+  </article>
+  <article><h2>If you want to keep the VPS</h2>
+    <p>Disconnect. Use the hosting provider’s authenticated browser console on that dedicated server. This command displays the removal instructions.</p>
+    <pre>sudo /etc/openvpn/server/meridian/uninstall</pre>
+    <p>After confirming the correct server and saving any needed data, run the following command to revoke the VPN and remove its keys and service.</p>
+    <pre>sudo /etc/openvpn/server/meridian/uninstall --confirm</pre>
+    <p>With a root login, you can omit <code>sudo</code>. Remove the matching provider firewall rule for the VPN port. The uninstall command keeps the system packages and restores the original forwarding switch. If the server is now shared with other applications, consult its administrator first.</p>
+  </article>
+  <article><h2>Remove the Mac app</h2>
+    <p>Disconnect first. Disable Open at login. Remove the optional API key from Settings and revoke it in DeepSeek’s dashboard if appropriate. Remove saved servers only after ending or replacing their installations. Quit Meridian, then move the app from Applications to the Trash.</p>
+    <p>For complete local cleanup, use Finder’s <b>Go → Go to Folder</b> to find <code>~/Library/Application Support/Meridian</code>. This holds your encrypted server list. Removing it or the “Meridian · Private server list” entry in Keychain Access permanently loses access to saved connections. Never delete either during troubleshooting.</p>
+  </article>
+</section>
+<section class="topic" id="words" hidden>
+  <div class="kicker">Plain English</div><h1>Glossary</h1>
+  <article><dl>
+  <dt>VPN</dt><dd>An encrypted connection between your Mac and a server. The server forwards your internet traffic.</dd>
+  <dt>VPS</dt><dd>Virtual private server. A small rented computer in a data center that runs all day.</dd>
+  <dt>Region / exit country</dt><dd>The place where your VPS is hosted. A country label in the app does not relocate it.</dd>
+  <dt>Public IPv4</dt><dd>The internet address of the VPS. It has four groups of numbers separated by dots. Use the public address from your hosting dashboard.</dd>
+  <dt>SSH</dt><dd>Secure Shell. The Mac’s built-in way to sign into a server securely. Meridian uses SSH for setup.</dd>
+  <dt>Private key / public key</dt><dd>Two parts of a digital login. The public part can go to your provider. Keep the private part on your Mac. Never paste the private key into chat.</dd>
+  <dt>Fingerprint</dt><dd>A short representation of the server’s identification key. Comparing it with a trusted source helps you recognize the correct server.</dd>
+  <dt>Terminal</dt><dd>A Mac application that shows text and sign-in prompts. Meridian can open it for setup and server checks.</dd>
+  <dt>root / sudo</dt><dd>Root is the server’s administrator. Sudo lets an authorized Linux user perform administrator tasks. Meridian requires root or passwordless sudo.</dd>
+  <dt>TCP port</dt><dd>A number used to direct a network connection to a service. Meridian normally uses TCP 22 for setup and TCP 443 for VPN traffic.</dd>
+  <dt>Firewall</dt><dd>Rules for which connections are allowed. A hosting dashboard can have a firewall separate from the server itself.</dd>
+  <dt>DNS</dt><dd>The system that looks up addresses for website names. Meridian uses Cloudflare’s resolver through the tunnel while connected.</dd>
+  <dt>TUN / systemd</dt><dd>TUN is a Linux virtual network interface. Systemd starts services when the server boots. Most full Ubuntu VPS plans include both.</dd>
+  <dt>GB, TB, Mbps</dt><dd>GB and TB measure quantities of storage or traffic. Mbps measures speed. RAM is short-term working memory. SSD is long-term disk storage.</dd>
+  <dt>API key</dt><dd>A secret that allows an application to use a service on your account. Treat it like a password. Only the optional assistant needs one.</dd>
+  </dl></article>
+</section>
+<a id="continue" class="continue" href="#buy"><span>Next topic</span><b id="continueName">Choose a VPS →</b></a>
+</div>
+</main>
+</div>
+<script>{{SCRIPT}}</script>
+</body></html>
